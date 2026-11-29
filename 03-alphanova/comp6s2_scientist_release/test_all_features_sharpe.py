@@ -4,7 +4,9 @@ import pandas as pd
 from data_loader import list_periods, load_period
 from evaluation import sharpe_ratio
 
-DATA_DIR = "data/train"
+from pathlib import Path
+SCRIPT_DIR = Path(__file__).resolve().parent
+DATA_DIR = str(SCRIPT_DIR / "data/train")
 UNIVERSE = "small"
 
 periods = list_periods(DATA_DIR, UNIVERSE)
