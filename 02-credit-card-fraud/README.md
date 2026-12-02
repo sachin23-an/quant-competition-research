@@ -1,12 +1,12 @@
 # 02. Credit Card Fraud Detection (Kaggle Playground S6E11)
 
-A systematic machine learning solution for credit card fraud detection on synthetic transactional data, achieving **0.95567 ROC-AUC (Rank 81)** on the Kaggle public leaderboard through multi-model logit-space rank fusion, domain heuristic clean-zone filtering, and constrained diversity search.
+A systematic machine learning solution for credit card fraud detection on synthetic transactional data, achieving **0.95819 Public ROC-AUC (Public Rank #76 / 3,768 teams, Top 2%)** on the Kaggle public leaderboard across 27 submissions through multi-model logit-space rank fusion, domain heuristic clean-zone filtering, and constrained diversity search.
 
 * **Competition:** [Kaggle Playground Series Season 6 Episode 11](https://www.kaggle.com/competitions/playground-series-s6e11)
-* **Author:** Sachin Kumar ([GitHub: sachin23-an](https://github.com/sachin23-an))
+* **Author:** Sachin Kumar ([GitHub: @sachin23-an](https://github.com/sachin23-an))
 * **Primary Metric:** ROC-AUC
 * **Class Imbalance:** ~1.67% Positive Class (Fraud)
-* **Current Standing:** **Rank 81** (Score: `0.95567`) across 6 iterations
+* **Final Public Standing:** **Public Rank #76 / 3,768 teams (Top 2%)** (Public Score: `0.95819`) across 27 submissions
 
 ---
 
@@ -40,7 +40,7 @@ Standard probability averaging across heterogeneous model families (deep neural 
 |                STAGE 4: CONSTRAINED DIVERSITY BLEND SEARCH                      |
 |   Evaluates blend partners under strict stability constraints:                  |
 |   Mean percentile shift <= 0.001  AND  Reordered rows >= 10%                    |
-|   Result: Score 0.95567 (Rank 81)                                               |
+|   Result: Public Score 0.95819 (Public Rank #76, 27 submissions)                |
 +---------------------------------------------------------------------------------+
 ```
 
@@ -84,18 +84,7 @@ To avoid over-fitting public leaderboard noise, blend candidates are searched ar
 
 ---
 
-## 4. Final-Week Competition Strategy (Protecting Top 100 & Targeting Top 50)
+## 4. Post-Competition Notes & Takeaways
 
-With approximately one week remaining in the competition, public leaderboard positions are vulnerable to **Private Leaderboard Shakeup** (the private test set evaluates a separate 50% split). 
-
-To ensure our position remains solid in the Top 100 and moves toward Top 50, the following rules apply:
-
-1. **Avoid Over-Tuning on Public Leaderboard Noise:**
-   * Making small micro-shifts that gain $+0.00001$ on the public board often overfits the public sample.
-   * Stability on Out-Of-Fold cross-validation is the most reliable predictor of private test performance.
-2. **Inject Orthogonal Diversity (2%–5%):**
-   * Most public top models share high correlation ($> 0.99$). Blending in a modest weight ($2\%$ to $5\%$) of an independently trained model (e.g., our continuous B-Spline or regularized CatBoost model) reduces ensemble variance on unseen private test data.
-3. **Strategic 2-Submission Selection:**
-   * Kaggle allows selecting exactly **2 final submissions** for private scoring:
-     * **Selection 1 (The Leaderboard Anchor):** The highest scoring verified public blend (`0.95567+`).
-     * **Selection 2 (The Robust Hedge):** A conservative blend combining the anchor with our independent out-of-fold feature model to hedge against public split variance.
+* **Public Leaderboard Peak:** Iterative logit-rank ensembling, clean-zone masking, and constrained diversity search pushed the solution to **0.95819 Public ROC-AUC (Public Rank #76)** across **27 submissions**.
+* **Shakeup Dynamics:** On synthetic Playground datasets with severe class imbalance (~1.67% fraud), aggressive public-board rank optimization can overfit the public 50% split relative to the private 50% split. Out-of-fold CV stability and orthogonal model diversity remain the primary defense against split variance.

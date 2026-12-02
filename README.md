@@ -13,7 +13,7 @@ Developed by **Sachin Kumar** ([GitHub: @sachin23-an](https://github.com/sachin2
 | # | Project | Domain / Platform | Primary Metric | Core Innovation / Result |
 | :-: | :--- | :--- | :---: | :--- |
 | **01** | [**01-numerai**](./01-numerai) | **Numerai Classic** Live Hedge Fund | CORR20 / MMC20 | Live alpha submission on `v6.0` dataset. Model: [`sachin23_an`](https://numer.ai/sachin23_an). Verified Round 1404 submission. |
-| **02** | [**02-credit-card-fraud**](./02-credit-card-fraud) | **Kaggle S6E11** Transaction Fraud | ROC-AUC | Multi-Model Logit-Space Rank Fusion, Clean-Zone Filtering & Constrained Diversity Search. Score: **0.95567** (Rank 81). |
+| **02** | [**02-credit-card-fraud**](./02-credit-card-fraud) | **Kaggle S6E11** Transaction Fraud | ROC-AUC | Multi-Model Logit-Space Rank Fusion, Clean-Zone Filtering & Constrained Diversity Search. Public Score: **0.95819** (Public Rank **#76 / 3,768 teams**, Top 2%, 27 submissions). |
 | **03** | [**03-alphanova**](./03-alphanova) | **AlphaNova** Biweekly Season 2 | Annualized IR ($Q$) | Dual Ridge + Shallow XGBoost cross-sectional spread alpha. Validation Sharpe: **+0.0402**, City Novelty: **51.3°**. |
 | **04** | [**04-crunchdao**](./04-crunchdao) | **CrunchDAO** DataCrunch #2 | Pearson Corr / Sharpe | Regularized L2 Ridge factor weighting & Numerai-style percentile rank normalization. Validation Corr: **+0.01927** (Sharpe 1.00). Model: [`sachin23an`](https://hub.crunchdao.com/competitions/datacrunch-2/projects/15021/sachin23an). |
 
@@ -41,7 +41,7 @@ Developed by **Sachin Kumar** ([GitHub: @sachin23-an](https://github.com/sachin2
   * **Logit-Rank Projection:** Converts model outputs into unbounded log-odds space $L(x) = \text{logit}(R(x))$ to combine diverse architectures (RealMLP, TabM, LightGBM, CatBoost, GPT-2) linearly without boundary compression.
   * **Domain Clean-Zone Masking:** Identifies low-risk non-fraud records (clean verification flags, zero disputes, low merchant risk) and shifts their rank downwards, eliminating false-positive contamination.
   * **Constrained Diversity Search:** Searches blend partners under bounded percentile shift ($\le 0.001$) and minimum row reordering ($\ge 10\%$) to find non-duplicative ensemble partners.
-* **Leaderboard Result:** Achieved **0.95567 ROC-AUC (Rank 81)** on Kaggle Playground S6E11 across 6 iterations.
+* **Leaderboard Result:** Achieved **0.95819 Public ROC-AUC (Public Rank #76 / 3,768 teams, Top 2%)** on Kaggle Playground S6E11 across 27 submissions.
 
 👉 **[Read 02-credit-card-fraud Documentation & Code](./02-credit-card-fraud)**
 
@@ -99,6 +99,15 @@ cd quant-competition-research
 # Install dependencies
 pip install -r requirements.txt
 ```
+
+---
+
+## Competition Achievements (1-Line CV Summary)
+
+* **Kaggle Playground S6E11 (Fraud Detection):** Ranked **Public #76 / 3,768 teams (Top 2%)** with **0.95819 Public ROC-AUC** across 27 submissions using multi-model logit-rank ensembling and clean-zone masking.
+* **AlphaNova Season 2 (Cross-Sectional Alpha):** Deployed an accepted live signal (`signal_def684e1`, **0.0208 live IC**, **15.41° global novelty**) under a 5 bps turnover penalty and permutation overfitting gate.
+* **CrunchDAO DataCrunch #2 (Equity Market Neutral):** Achieved **1.0019 Correlation Sharpe** (**+0.01927** mean Pearson corr, 77.8% positive moons) on local out-of-sample validation across 1,150 factors and 3,000 US equities.
+* **Numerai Classic (`v6.0` Live Tournament):** Deployed an automated daily live inference pipeline (`sachin23_an`) blending **LightGBM (75%) + Ridge L2 (25%)** across **7,028 global equities** (`101` orthogonal features) via `NumerAPI`.
 
 ---
 
