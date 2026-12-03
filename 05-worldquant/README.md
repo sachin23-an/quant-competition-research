@@ -30,6 +30,22 @@ Developed by **Sachin Kumar** ([GitHub: @sachin23-an](https://github.com/sachin2
 
 ## 3. Directory Layout
 
-- `alphas/`: Systematic alpha expressions, operators, and metadata templates.
+- `alphas/`: Systematic alpha expressions, simulation settings, and diagnostics:
+  - [`alpha_catalog.md`](./alphas/alpha_catalog.md): Full catalog of submitted (`10`), submission-ready (`6` at `8/8 PASS`), and near-miss Alphas.
+  - [`research_playbook.md`](./alphas/research_playbook.md): Hypothesis-first quant research workflow, failure diagnostics, and Challenge-tier operator constraints.
 - `notebooks/`: Exploratory data analysis, factor orthogonality, and correlation clustering.
 - `src/`: Reusable validation, simulation wrappers, and risk models.
+
+---
+
+## 4. Journey to Becoming a WorldQuant BRAIN Research Consultant (`Challenge - India`)
+
+1. **Stage 1 — Gold Level & Country Leaderboard Promotion (Completed):**
+   - Completed Tutorial + reached Gold Level, unlocking promotion to the **Challenge - India** leaderboard (`10` submitted Alphas, `Uniqueness: 0.59`).
+2. **Stage 2 — Climbing `Challenge - India` (In Progress):**
+   - Scored equally across **Days of Submission**, **IS Score** (capped at `2,000`/day EST; resets `10:30 AM IST` / `12:00 AM EST`, refreshes `1:30 PM IST` / `3:00 AM EST`), and **Uniqueness**.
+   - Strategy: Submit `1` strong, low-correlation Alpha per EST day from the `8/8 PASS` reserve while keeping crown-jewel signals (`zqA6rpdE`, `2.43` Sharpe / `2.34` Fitness) ready for Consultant status.
+3. **Stage 3 — Weekly Invite → Conditional Consultant:**
+   - Top performers on `Challenge - India` receive weekly email invitations. Complete **Workday** document submission and sign the **Consulting Agreement** within **60 days** to become a **Conditional Consultant** (+ Quant Finance Starter certificate).
+4. **Stage 4 — Full BRAIN Research Consultant:**
+   - Clear the background check and unlock the **Base Fee Calculation** agreement to gain full access to `125,000+` data fields, 10-year IS testing, SuperAlphas, Python API, Genius tiers (`Expert` → `Master` → `Grandmaster`), and merit-based daily/quarterly stipends.

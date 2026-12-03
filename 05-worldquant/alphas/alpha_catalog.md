@@ -28,6 +28,21 @@
 * **Checks (8/8 PASS):** Sub-universe Sharpe `1.05 >= 1.05` | Self-Correlation `0.4033 <= 0.7`
 * **Yearly Sharpe:** `2019: 2.31` | `2020: 1.70` | `2021: 1.94` | `2022: 4.90` | `2023: 1.20`
 
+### `vRYo05mG` — Intraday `vwap - close` 90d Z-Score (Decay 60)
+* **Category:** Price / Volume (`pv1` + `cap`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  sig0 = ts_zscore((vwap - close) / (high - low + 0.001 * close), 90);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(sig0, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 60` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.78` | Fitness `1.06` | Turnover `26.30%` | Returns `9.28%` | Drawdown `3.84%` | Margin `7.05 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `0.84 > 0.77` | Self-Correlation `0.4236 < 0.7`
+* **Yearly Sharpe:** `2019: 1.89` | `2020: 3.48` | `2021: 1.16` | `2022: 1.39` | `2023: 1.70`
+
 ### `rK0eoEL8` — News + Price Regime Switcher
 * **Category:** News / Sentiment + Price (`nws12` + `pv1`)
 * **Status:** Unsubmitted (`8 / 8 PASS`)
@@ -39,6 +54,57 @@
 * **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.01` | Turnover `18.28%` | Returns `6.06%` | Drawdown `3.07%` | Margin `6.63 bps`
 * **Checks (8/8 PASS):** Sub-universe Sharpe `1.56 >= 0.76` | Self-Correlation `0.6314 <= 0.7`
 * **Yearly Sharpe:** `2019: 1.48` | `2020: 4.13` | `2021: 1.61` | `2022: 0.85` | `2023: 1.00`
+
+### `np6Xb0Rw` (`P1m`) — 50/50 P1 (120d PCR + IV Skew) + U1a Blend
+* **Category:** Options / Volatility + Price/Volume (`option8` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  s1 = ts_backfill(trade_when(pcr_oi_120 < 1, implied_volatility_call_120 - implied_volatility_put_120, -1), 15);
+  event = volume > ts_mean(volume, 20);
+  s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(0.50 * rank(s1) + 0.50 * rank(s2), cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.36` | Turnover `15.68%` | Returns `9.46%` | Drawdown `5.10%` | Margin `12.07 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `0.76 >= 0.76` | Self-Correlation `0.6642 < 0.7`
+* **Yearly Sharpe:** `2019: 1.48` | `2020: 1.59` | `2021: 2.09` | `2022: 2.03` | `2023: 1.61`
+
+### `ZYX131Zx` (`P1i`) — 60d IV Skew + U1a Blend
+* **Category:** Options / Volatility + Price/Volume (`option8` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  s1 = ts_backfill(implied_volatility_call_60 - implied_volatility_put_60, 15);
+  event = volume > ts_mean(volume, 20);
+  s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(0.5 * rank(s1) + 0.5 * rank(s2), cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.66` | Fitness `1.16` | Turnover `19.43%` | Returns `9.49%` | Drawdown `7.74%` | Margin `9.77 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `0.73 > 0.72` | Self-Correlation `0.7051` (PASS via 10%+ Sharpe)
+* **Yearly Sharpe:** `2019: 1.14` | `2020: 1.18` | `2021: 1.94` | `2022: 2.31` | `2023: 1.66`
+
+### `9qG21mEd` (`P1h`) — 120d IV Skew + U1a Blend
+* **Category:** Options / Volatility + Price/Volume (`option8` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  s1 = ts_backfill(implied_volatility_call_120 - implied_volatility_put_120, 15);
+  event = volume > ts_mean(volume, 20);
+  s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(0.45 * rank(s1) + 0.55 * rank(s2), cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.57` | Fitness `1.13` | Turnover `17.93%` | Returns `9.22%` | Drawdown `6.28%` | Margin `10.29 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `0.70 > 0.68` | Self-Correlation `0.6765 < 0.7`
+* **Yearly Sharpe:** `2019: 1.16` | `2020: 1.18` | `2021: 1.82` | `2022: 2.03` | `2023: 1.72`
 
 ---
 
@@ -67,6 +133,13 @@ Base settings unless noted: `USA`, `TOP3000`, `Delay 1`, `Pasteurization: On`, `
 
 | Alpha ID | Expression | Neut / Decay / Trunc | Sharpe | Fitness | Turnover | Returns | Drawdown | Margin | Failure / Next Fix |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `3qG2WrKZ` | `s1 = ts_backfill(trade_when(pcr_oi_120 < 1, implied_volatility_call_120 - implied_volatility_put_120, -1), 15); event = volume > ts_mean(volume, 20); s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(0.65 * rank(s1) + 0.35 * rank(s2), cap_group); scale(winsorize(sig, std=2.5))` | Industry / 15 / 0.05 | **1.94** | **1.61** | 13.63% | 9.43% | 4.85% | 13.85 bps | All 5 yrs >= `1.58` Sharpe; missed Sub-univ (`0.68 < 0.84`), rescued in `np6Xb0Rw` |
+| `pwWpgQdV` | `sig0 = ts_zscore((vwap - close) / (high - low + 0.001 * close), 90); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(sig0, cap_group); scale(winsorize(sig, std=2.5))` | Subindustry / 26 / 0.05 | **1.81** | 0.92 | 34.80% | 9.01% | 3.81% | 5.18 bps | Sub-univ `1.09` PASS; Fitness `0.92 < 1.0` |
+| `78G2ER62` | `sig0 = ts_zscore((vwap - close) / (high - low + 0.001 * close), 90); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(sig0, cap_group); scale(winsorize(sig, std=2.5))` | Subindustry / 22 / 0.05 | **1.91** | 0.96 | 37.33% | 9.51% | 3.80% | 5.09 bps | All 5 yrs positive (`2023: 1.02`), Sub-univ `1.21` PASS; missed Fitness by `0.04` |
+| `6XG2V2VL` | `iv_skew = ts_backfill(implied_volatility_call_60 - implied_volatility_put_60, 15); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(iv_skew, cap_group); scale(winsorize(sig, std=2.5))` | Sector / 15 / 0.02 | **2.25** | **2.24** | 17.56% | 17.34% | 10.76% | 19.75 bps | Sub-univ `0.87 < 0.97` |
+| `wpNvMA3p` | `sig0 = ts_decay_linear(ts_zscore((vwap - close) / (high - low + 0.001 * close), 60), 3); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(sig0, cap_group); scale(winsorize(sig, std=2.5))` | Subindustry / 22 / 0.05 | 1.53 | 0.83 | 24.28% | 7.20% | 6.40% | 5.93 bps | Sub-univ `0.94` PASS; Fitness `0.83 < 1.0` |
+| `N1K2vYog` | `s1 = ts_decay_linear(ts_zscore((vwap - close) / (high - low + 0.001 * close), 60), 3); event = volume > ts_mean(volume, 20); s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(0.5 * rank(s1) + 0.5 * rank(s2), cap_group); scale(winsorize(sig, std=2.5))` | Subindustry / 25 / 0.05 | 1.35 | 0.87 | 17.44% | 7.30% | 4.27% | 8.37 bps | Sub-univ `1.14` PASS; Fitness `0.87 < 1.0` |
+| `N1K29w2g` | `event = volume > 1.15 * adv20; sig0 = ts_decay_linear(trade_when(event, -ts_zscore(vwap / ts_mean(vwap, 10), 20), -1), 4); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(sig0, cap_group); scale(winsorize(sig, std=2.5))` | Subindustry / 12 / 0.05 | 0.86 | 0.42 | 15.89% | 3.85% | 4.82% | 4.85 bps | Sub-univ PASS; Sharpe/Fitness below cutoff |
 | `3qGVKLJN` | `sig0 = ts_backfill(trade_when(pcr_oi_120 < 1, implied_volatility_call_120 - implied_volatility_put_120, -1), 15); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(sig0, cap_group); scale(winsorize(sig, std=2.5))` | Industry / 15 / 0.08 | **2.55** | **3.01** | 11.52% | 17.38% | 7.54% | 30.16 bps | Sub-univ `0.79 < 1.1` |
 | `E5mN1mKR` | Same as `3qGVKLJN` | Subindustry / 15 / 0.08 | **2.51** | **2.84** | 12.12% | 15.95% | 7.30% | 26.31 bps | Sub-univ `0.74 < 1.09` |
 | `P0PzmbrM` | `iv_skew = ts_backfill(implied_volatility_call_60 - implied_volatility_put_60, 15); cap_group = bucket(rank(cap), range="0.1,1,0.2"); sig = group_neutralize(iv_skew, cap_group); scale(winsorize(sig, std=2.5))` | Industry / 15 / 0.05 | **2.40** | **2.34** | 18.07% | 17.16% | 10.42% | 18.99 bps | Sub-univ `0.88 < 1.04` |
