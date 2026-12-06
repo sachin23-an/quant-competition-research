@@ -53,4 +53,5 @@ AGENT_CONTEXT.md
 AGENT_*.md
 *.secret.md
 credentials.md
+local-agent/
 

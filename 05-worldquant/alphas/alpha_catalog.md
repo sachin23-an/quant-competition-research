@@ -89,9 +89,20 @@
 * **Checks (8/8 PASS):** Sub-universe Sharpe `0.73 > 0.72` | Self-Correlation `0.7051` (PASS via 10%+ Sharpe)
 * **Yearly Sharpe:** `2019: 1.14` | `2020: 1.18` | `2021: 1.94` | `2022: 2.31` | `2023: 1.66`
 
+---
+
+## 2. Submitted Alphas (Recent Session)
+
+### `j2ovl7X9` — Analyst Revision × Returns + VWAP Reversal Blend
+* **Submitted:** `12/05/2026 EST` (13th total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(-0.85 * rank(ts_decay_linear(ts_rank(ts_backfill(analyst_revision_rank_derivative, 20) * ts_rank(returns, 5), 20), 20)) + 0.15 * rank(-ts_delta(vwap, 3)), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 14` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+
 ### `9qG21mEd` (`P1h`) — 120d IV Skew + U1a Blend
-* **Category:** Options / Volatility + Price/Volume (`option8` + `pv1`)
-* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Submitted:** `12/04/2026 EST` (`8:06 AM IST` Dec 5 — 12th total submitted Alpha)
 * **Expression:**
   ```text
   s1 = ts_backfill(implied_volatility_call_120 - implied_volatility_put_120, 15);
@@ -106,9 +117,15 @@
 * **Checks (8/8 PASS):** Sub-universe Sharpe `0.70 > 0.68` | Self-Correlation `0.6765 < 0.7`
 * **Yearly Sharpe:** `2019: 1.16` | `2020: 1.18` | `2021: 1.82` | `2022: 2.03` | `2023: 1.72`
 
----
-
-## 2. Submitted Alphas (Recent Session)
+### `omPbp28n` — Analyst Revision Rank Derivative × Returns Reversal (Discovered by `brain_miner.py`)
+* **Submitted:** `12/03/2026 EST` (`8:30 AM IST` Dec 4 — 11th total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(-1 * ts_rank(ts_backfill(analyst_revision_rank_derivative, 20) * ts_rank(returns, 5), 20), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Sector` | `Decay 35` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `2.19` | Fitness `1.14` | Turnover `53.37%` | Returns `14.36%` | Drawdown `6.57%` | Margin `5.38 bps`
+* **Yearly Sharpe:** `2019: -0.36` | `2020: 2.67` | `2021: 3.19` | `2022: 2.49` | `2023: 2.06`
 
 ### `3qGV7ZqX` — Fundamental Operating Income / VWAP
 * **Submitted:** `12/01/2026 EST` (10th total submitted Alpha)
