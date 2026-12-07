@@ -93,6 +93,21 @@
 
 ## 2. Submitted Alphas (Recent Session)
 
+### `MPdqXvJa` — Negated `gJXwpGGg` (Analyst Revision × 5d Close Delta)
+* **Logged:** `12/07/2026 EST` (`10:18 PM IST` Dec 7 — check Self-Correlation & Submit)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(-1 * ts_rank(analyst_revision_rank_derivative, 20) * ts_rank(ts_delta(close, 5), 10), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15`
+* **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.05` | Turnover `27.04%` | Returns `9.72%` | Drawdown `5.59%` | Margin `7.19 bps`
+* **Yearly Sharpe:** `2019: 0.07` | `2020: 1.49` | `2021: 2.62` | `2022: 2.38` | `2023: 1.27`
+
+### `ZYgZAJ6x` — Submitted (`12/06/2026 EST`)
+* **Submitted:** `12/06/2026 EST` (`8:39 AM IST` Dec 7 — 14th total submitted Alpha)
+* **Metrics (2019–2023):** Sharpe `1.91` | Fitness `1.26` | Turnover `15.57%` | Returns `6.81%` | Drawdown `2.89%` | Margin `8.74 bps`
+* **Yearly Sharpe:** `2019: 2.03` | `2020: 4.63` | `2021: 2.13` | `2022: 0.43` | `2023: 0.99`
+
 ### `j2ovl7X9` — Analyst Revision × Returns + VWAP Reversal Blend
 * **Submitted:** `12/05/2026 EST` (13th total submitted Alpha)
 * **Expression:**
