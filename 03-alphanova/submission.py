@@ -1,27 +1,32 @@
-"""AlphaNova Season 2 Cycle 2 - Nemotron V45 2-Stage Ortho-Ridge on Non-Linear Basis + Step-Cap 0.010."""
+"""AlphaNova Season 2 Cycle 2 - Nemotron V49 Regularized HGBR + v45 Ortho-Ridge + Step-Cap 0.006."""
 
 import warnings
 from itertools import combinations
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
+from sklearn.ensemble import HistGradientBoostingRegressor
 from predictor import Predictor
 
 warnings.filterwarnings("ignore")
 
 
-class NemotronS2C2V45Predictor(Predictor):
-    """v45: v43 2-stage Ortho-Ridge on [X_main, X_rank, X_diff, X_sq, X_abs, X_int] at span=360 + max_step=0.010."""
+class NemotronS2C2V49Predictor(Predictor):
+    """v49: 0.70*Reg-HGBR(max_leaf=12, min_leaf=120, l2=1.0) + 0.30*v45_OrthoRidge at span=360 + max_step=0.006."""
 
     def __init__(
         self,
+        hgb_weight=0.70,
+        ridge_weight=0.30,
         alpha_main=100.0,
         alpha_nl=300.0,
         nl_weight=2.0,
         span=360,
         deadband=0.18,
-        max_step=0.010,
+        max_step=0.006,
     ):
+        self.hgb_weight = hgb_weight
+        self.ridge_weight = ridge_weight
         self.alpha_main = alpha_main
         self.alpha_nl = alpha_nl
         self.nl_weight = nl_weight
@@ -33,6 +38,7 @@ class NemotronS2C2V45Predictor(Predictor):
         self.nl_ = None
         self.nl_mean_ = None
         self.nl_std_ = None
+        self.hgb_ = None
 
     @staticmethod
     def _cs_standardize(df: pd.DataFrame) -> pd.DataFrame:
@@ -93,13 +99,30 @@ class NemotronS2C2V45Predictor(Predictor):
         self.nl_ = Ridge(alpha=self.alpha_nl, fit_intercept=False, solver="cholesky")
         self.nl_.fit(X_n_ortho, res)
 
+        self.hgb_ = HistGradientBoostingRegressor(
+            max_iter=150,
+            max_leaf_nodes=12,
+            min_samples_leaf=120,
+            l2_regularization=1.0,
+            max_bins=150,
+            learning_rate=0.04,
+            early_stopping=True,
+            validation_fraction=0.2,
+            n_iter_no_change=25,
+            random_state=42,
+        )
+        self.hgb_.fit(X_nl[ok], y_ok)
+
     def predict(self, features: pd.DataFrame) -> pd.DataFrame:
-        assert self.main_ is not None, "Must call train() before predict()"
+        assert self.hgb_ is not None, "Must call train() before predict()"
         X_main, X_nl, tickers, index = self._build_features(features)
         X_n_s = (X_nl - self.nl_mean_) / self.nl_std_
         X_n_ortho = X_n_s - X_main @ self.nl_main_coef_
 
-        raw = self.main_.predict(X_main) + self.nl_weight * self.nl_.predict(X_n_ortho)
+        ridge_pred = self.main_.predict(X_main) + self.nl_weight * self.nl_.predict(X_n_ortho)
+        hgb_pred = self.hgb_.predict(X_nl)
+        raw = self.hgb_weight * hgb_pred + self.ridge_weight * ridge_pred
+
         pred = pd.DataFrame(raw.reshape(len(index), len(tickers)), index=index, columns=tickers)
         pred = pred.ewm(span=self.span, min_periods=1).mean()
         exp_mean = pred.expanding(min_periods=1).mean()
