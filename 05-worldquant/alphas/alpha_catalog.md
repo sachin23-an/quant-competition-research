@@ -8,6 +8,16 @@
 
 ## 1. Unsubmitted & Ready (`8 / 8 Submission Checks PASS`)
 
+### `YP8voaov` (Tuned, `Decay 40`) — 30d Call IV + 3d Price Reversal (Additive Rank)
+* **Category:** Options / Volatility + Price (`option8` + `pv1`)
+* **Status:** Unsubmitted — **Saved for tomorrow (`12/11/2026 EST`, after 10:35 AM IST)**
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(ts_backfill(implied_volatility_call_30, 15), 20)) + rank(ts_zscore(-ts_delta(close, 3), 10)), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Notes:** Derived from `YP8voaov` (`Decay 15`, `S=1.71`, `Fit=0.96`); raising `Decay` to `40` confirmed passing as a submittable alpha by user on `2026-12-10`.
+
 ### `zqA6rpdE` — Options 30d IV Skew (Cap-Bucket Neutralized)
 * **Category:** Options / Volatility (`option8` + `cap`)
 * **Status:** Unsubmitted (Reserved for Consultant status)
@@ -27,21 +37,6 @@
 * **Metrics (2019–2023):** Sharpe `2.43` | Fitness `2.34` | Turnover `17.48%` | Returns `16.24%` | Drawdown `9.60%` | Margin `18.58 bps`
 * **Checks (8/8 PASS):** Sub-universe Sharpe `1.05 >= 1.05` | Self-Correlation `0.4033 <= 0.7`
 * **Yearly Sharpe:** `2019: 2.31` | `2020: 1.70` | `2021: 1.94` | `2022: 4.90` | `2023: 1.20`
-
-### `vRYo05mG` — Intraday `vwap - close` 90d Z-Score (Decay 60)
-* **Category:** Price / Volume (`pv1` + `cap`)
-* **Status:** Unsubmitted (`8 / 8 PASS`)
-* **Expression:**
-  ```text
-  sig0 = ts_zscore((vwap - close) / (high - low + 0.001 * close), 90);
-  cap_group = bucket(rank(cap), range="0.1,1,0.2");
-  sig = group_neutralize(sig0, cap_group);
-  scale(winsorize(sig, std=2.5))
-  ```
-* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 60` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
-* **Metrics (2019–2023):** Sharpe `1.78` | Fitness `1.06` | Turnover `26.30%` | Returns `9.28%` | Drawdown `3.84%` | Margin `7.05 bps`
-* **Checks (8/8 PASS):** Sub-universe Sharpe `0.84 > 0.77` | Self-Correlation `0.4236 < 0.7`
-* **Yearly Sharpe:** `2019: 1.89` | `2020: 3.48` | `2021: 1.16` | `2022: 1.39` | `2023: 1.70`
 
 ### `rK0eoEL8` — News + Price Regime Switcher
 * **Category:** News / Sentiment + Price (`nws12` + `pv1`)
@@ -115,6 +110,19 @@
 ---
 
 ## 2. Submitted Alphas (Recent Session)
+
+### `P0x7nJLW` (`vRYo05mG`) — Intraday `vwap - close` 90d Z-Score (Decay 60)
+* **Submitted:** `12/10/2026 EST` (`7:33 PM IST` Dec 10 — 17th total submitted Alpha)
+* **Expression:**
+  ```text
+  sig0 = ts_zscore((vwap - close) / (high - low + 0.001 * close), 90);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(sig0, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 60` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.78` | Fitness `1.06` | Turnover `26.30%` | Returns `9.28%` | Drawdown `3.84%` | Margin `7.05 bps`
+* **Yearly Sharpe:** `2019: 1.89` | `2020: 3.48` | `2021: 1.16` | `2022: 1.39` | `2023: 1.70`
 
 ### `MPdpP50a` — Negated `ZYgWoOg8` (Analyst Revision × Returns, +10% Sharpe Rule)
 * **Submitted:** `12/09/2026 EST` (`6:55 PM IST` Dec 9 — 16th total submitted Alpha)

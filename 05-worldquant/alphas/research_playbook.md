@@ -1,31 +1,38 @@
-# WorldQuant BRAIN — Quant Research Playbook
+# WorldQuant BRAIN — Deep Quant Research Playbook
 
-Synthesized from `alexisdpc/WorldQuant-alpha-trading`, `QuantML-Research/wq-alpha-research`, `angel4angelov-glitch/wq-alpha-pipeline`, `YongHui-X/Quant`, and live Challenge-tier platform diagnostics.
-
----
-
-## 1. Hypothesis-First Workflow
-1. **Economic Intuition:** Define *why* the anomaly exists (informed hedging in options, analyst underreaction, fundamental quality vs. valuation, or short-term liquidity reversion).
-2. **Signal Construction Pipeline:**
-   * `ts_backfill(x, 15)` for sparse options/news/fundamental series
-   * `ts_zscore(x, d)` or `ts_rank(x, d)` so each asset is evaluated relative to its own history
-   * `cap_group = bucket(rank(cap), range="0.1,1,0.2"); group_neutralize(sig, cap_group)` to strip size bias
-   * `scale(winsorize(sig, std=2.5))` to suppress outlier tail dominance
-3. **Neutralization Matching:** `Subindustry` for price/fundamental signals; `Industry` or `Sector` for options/sentiment signals.
+Synthesized from Igor Tulchinsky (*Finding Alphas*), Zura Kakushadze (*101 Formulaic Alphas*), IQC Winner Playbooks, Grandmaster/Master guides, `alexisdpc/WorldQuant-alpha-trading`, `QuantML-Research/wq-alpha-research`, `angel4angelov-glitch/wq-alpha-pipeline`, and `poetony/WorldQuant-factor-optimizer`.
 
 ---
 
-## 2. Diagnostic Rules (Fixing Failures Without Guessing)
-* **Fitness Failure (`Sharpe >= 1.25` but `Fitness < 1.0`):**
-  $$\text{Fitness} = \text{Sharpe} \times \sqrt{\frac{|\text{Returns}|}{\max(\text{Turnover}, 0.125)}}$$
-  Raise `Decay`, smooth with `ts_decay_linear`, or gate noisy flips with `trade_when(...)`.
-* **Sub-Universe Sharpe Failure (`LOW_SUB_UNIVERSE_SHARPE`):**
-  Occurs when edge is concentrated in smaller/sparse `TOP3000` names (e.g., `120d` options). Fix by using shorter tenors (`30d`), blending with broad-coverage `pv1` signals (e.g., `0.45 * rank(s1) + 0.55 * rank(s2)`), or lowering `Truncation`.
-* **Self-Correlation Failure (`> 0.7`):**
-  Switch to an orthogonal data category (`analyst4`, `news`, `fundamental`, `option8`) rather than tweaking windows.
+## 1. The 5-Step WorldQuant Research Process
+1. **Economic Hypothesis ("The Why"):** Ground every signal in a real market mechanism—behavioral underreaction/overreaction, liquidity/order-flow pressure, earnings quality/accruals, volatility risk premium, or supply-chain/analyst diffusion.
+2. **Concise Formulaic Expression:** Master-level alphas avoid 15-operator overfits. Combine **Time-Series** (`ts_zscore`, `ts_rank`, `ts_delta`, `ts_corr`, `ts_regression`, `ts_arg_max`) with **Cross-Sectional** (`rank`, `group_rank`, `group_zscore`, `winsorize`, `scale`).
+3. **Avoid Scale & Double-Neutralization Traps:**
+   * Do **not** blindly multiply `ts_rank(A) * ts_rank(B)` under `Subindustry` + `bucket(rank(cap))`—this compresses values into `[0,1]` and crushes `Returns` to `3–5%`, failing `Fitness >= 1.0`.
+   * Prefer `group_rank(x, subindustry)`, `rank(A) - rank(B)` spreads, `ts_zscore(x, d)`, or `Market`/`Industry` neutralization when `Returns` are too flat.
+4. **Diagnostic Parameter Sweeping (How Hits Become `8/8 PASS`):**
+   $$\text{Fitness} = \text{Sharpe} \times \sqrt{\frac{|\text{Returns}|}{\max(\text{Turnover}, 0.125)}}$$
+   * `Sharpe <= -1.1`: Negate (`-1 * expr`).
+   * `LOW_FITNESS` with `Turnover > 20%`: Raise `Decay` (`20 → 35 → 60`) or smooth with `ts_decay_linear`.
+   * `LOW_FITNESS` with `Turnover < 12.5%` (flat Returns): Lower `Decay` (`20 → 10 → 4`) or switch `Subindustry → Market/Industry`.
+   * `LOW_SUB_UNIVERSE_SHARPE`: Switch to `ts_rank`, use `30d`/`60d` tenors instead of `120d`, lower `Truncation` (`0.03–0.05`), or blend `50/50` with a liquid `pv` signal.
+   * `SELF_CORRELATION > 0.7`: Blend `15–25%` of an orthogonal category (wrapping both in `rank()` so scales match) or switch datasets.
+5. **Portfolio Breadth & Pairwise Correlation:** Keep average pairwise correlation low (~15–40%) across `analyst`, `fundamental`, `option`, `news_sentiment`, and `pv`.
+
+---
+
+## 2. Proven Alpha Archetypes (Beyond `ts_rank * ts_rank`)
+1. **Peer-Group Fundamental/Analyst Rank:** `group_rank(ts_zscore(field, 60), subindustry)` or `group_zscore(field1 / field2, industry)`
+2. **Cross-Sectional Spread (`A - B`):** `rank(ts_zscore(fast_signal, 20)) - rank(ts_zscore(slow_signal, 120))`
+3. **Rolling Correlation / Divergence (*101 Alphas*):** `-1 * ts_corr(rank(close), rank(volume), 10)` or `ts_corr(vwap, adv20, 20)`
+4. **Time-Series Regression Residual:** `ts_regression(y, x, 60, rettype=0)` (isolates unexplained alpha residual)
+5. **Non-Linear Magnitude (`signed_power`):** `signed_power(ts_zscore(signal, 20), 1.5)` or `signed_power(returns, 2)`
+6. **Recency / Extremum Decay (`ts_arg_max`):** `ts_arg_max(high, 20) - ts_arg_min(low, 20)`
+7. **Conditional Event Gate (`trade_when`):** `trade_when(volume > adv20, signal, -1)`
 
 ---
 
 ## 3. Platform Operator Constraints (Challenge Tier)
-* **Unavailable / Inaccessible Operators Observed:** `vector_neut`, `ts_decay_exp_window`
-* **Unknown Field Names Observed:** `adv5` (use `ts_mean(volume, 5)` or `adv20`), `net_income` (use `operating_income` or `income`)
+* **Unavailable Operators:** `vector_neut`, `ts_decay_exp_window`
+* **Unknown Field Names:** `adv5` (use `ts_mean(volume, 5)` or `adv20`), `net_income` (use `operating_income` or `adj_net_income_avg`)
+* **Vector Fields:** Wrap `nws12_afterhsz_sl` and `scl12_alltype_buzzvec` in `vec_avg(...)` or `vec_sum(...)` first.
