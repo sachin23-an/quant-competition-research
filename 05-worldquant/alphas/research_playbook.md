@@ -36,3 +36,14 @@ Synthesized from Igor Tulchinsky (*Finding Alphas*), Zura Kakushadze (*101 Formu
 * **Unavailable Operators:** `vector_neut`, `ts_decay_exp_window`
 * **Unknown Field Names:** `adv5` (use `ts_mean(volume, 5)` or `adv20`), `net_income` (use `operating_income` or `adj_net_income_avg`)
 * **Vector Fields:** Wrap `nws12_afterhsz_sl` and `scl12_alltype_buzzvec` in `vec_avg(...)` or `vec_sum(...)` first.
+
+---
+
+## 4. Grandmaster / Consultant Alpha-Sharpening Techniques (When Decay Alone Fails)
+When `Sharpe >= 1.5` yet `Fitness < 1.0`, cranking `Decay` to `50–60` often kills `Sharpe` and `|Returns|` together. Top Grandmasters fix the *structure* instead:
+1. **Fix Flat `|Returns|` (Rank Compression):** Replace outer `rank(...)` with `ts_zscore(...)`, `signed_power(ts_zscore(...), 1.3)`, or `scale(...)` so extreme conviction scores drive higher `|Returns|`; loosen `SUBINDUSTRY → INDUSTRY → MARKET` and raise `truncation` (`0.04 → 0.06–0.08`).
+2. **Tame Heavy Tails (`signed_power(..., 0.5)`):** Apply sub-linear root power `0.5` to spiky `scl12` / `nws12` / volume terms before cross-sectional scoring—cuts turnover spikes without flat-lining `rank()`.
+3. **Hold Quiet Days with `trade_when`:** `trade_when(volume > adv20, sig, -1)` or `trade_when(abs(ts_zscore(sig, 20)) > 0.75, sig, -1)` cuts turnover 30–50% *without* making the signal stale. *(Never wrap `trade_when` output inside `ts_mean`!)*
+4. **Fix `LOW_SUB_UNIVERSE_SHARPE`:** Multiply signal by liquidity (`sig * rank(adv20)` or `sig * rank(cap)`), drop `bucket(rank(cap))`, or test `TOP1000` / `TOP500` universe.
+5. **Horizon Stretching:** Expand windows (`5→10`, `20→60`, `60→126`) AND smooth **both** legs internally (`ts_decay_linear` / `ts_mean`) instead of leaving `-ts_delta(close, 3)` raw.
+6. **Orthogonalize (`SC > 0.70`):** Regress out price/market component (`ts_regression(leg_a, returns, 60, rettype=0)`) or blend 50/50 with an uncorrelated dataset.

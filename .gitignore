@@ -49,6 +49,7 @@ Thumbs.db
 *.swo
 
 # Internal Agent Knowledge Base & Offline Manifest (Never commit to GitHub)
+CLAUDE.md
 AGENT_CONTEXT.md
 AGENT_*.md
 *.secret.md

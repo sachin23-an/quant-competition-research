@@ -8,6 +8,37 @@
 
 ## 1. Unsubmitted & Ready (`8 / 8 Submission Checks PASS`)
 
+### `0mx5MGr6` — `operating_income / cap` + 3d Price Reversal (`industry`, `Decay 20`)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(ts_backfill(operating_income, 15) / cap, 20)) + rank(ts_zscore(-ts_delta(close, 3), 5)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 20` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.70` | Fitness `1.23` | Turnover `18.50%` | Self-Correlation `0.6567 <= 0.70`
+
+### `mLdmaVo1` — `operating_income / close` + 3d Price Reversal (`industry`, `Decay 8`)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_zscore(ts_backfill(operating_income / close, 15), 20) + ts_zscore(-ts_delta(close, 3), 5), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 8` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.65` | Fitness `1.01` | Turnover `26.76%` | Self-Correlation `0.5481 <= 0.70`
+
+### `E5NpGGYP` — 30d Call IV (`group_rank`) + 3d Price Reversal (`subindustry`, `Decay 40`)
+* **Category:** Options / Volatility + Price (`option8` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(group_rank(ts_zscore(ts_backfill(implied_volatility_call_30, 15), 20), subindustry) + rank(ts_zscore(-ts_delta(close, 3), 10)), subindustry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.72` | Fitness `1.20` | Turnover `18.59%` | Returns `8.99%` | Drawdown `7.60%` | Margin `9.67 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `PASS` | Self-Correlation `0.5107 <= 0.70`
+
 ### `YP8voaov` (Tuned, `Decay 40`) — 30d Call IV + 3d Price Reversal (Additive Rank)
 * **Category:** Options / Volatility + Price (`option8` + `pv1`)
 * **Status:** Unsubmitted — **Saved for tomorrow (`12/11/2026 EST`, after 10:35 AM IST)**
@@ -17,6 +48,69 @@
   ```
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
 * **Notes:** Derived from `YP8voaov` (`Decay 15`, `S=1.71`, `Fit=0.96`); raising `Decay` to `40` confirmed passing as a submittable alpha by user on `2026-12-10`.
+
+### `zqgkkmAR` — 30d Call IV + 3d Price Reversal (`subindustry` Group Neutralized)
+* **Category:** Options / Volatility + Price (`option8` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(ts_backfill(implied_volatility_call_30, 15), 20)) + rank(ts_zscore(-ts_delta(close, 3), 10)), subindustry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.68` | Fitness `1.18` | Turnover `18.97%` | Returns `9.32%` | Drawdown `8.38%` | Margin `9.83 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `PASS` | Self-Correlation `0.5183 <= 0.70`
+
+### `3q1l911X` — ROA (`operating_income / assets`) + 3d Price Reversal (`market` Group Neutralized)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(operating_income / assets, 60)) + rank(ts_zscore(-ts_delta(close, 3), 10)), market), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.49` | Fitness `1.18` | Turnover `10.70%` | Returns `7.81%` | Drawdown `5.25%` | Margin `14.60 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `PASS` | Self-Correlation `0.4525 <= 0.70`
+
+### `e7NbOw1z` — `operating_income / close` × 5d Price Reversal (`market`, `Decay 10`)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_rank(ts_backfill(operating_income / close, 15), 60) * ts_rank(-ts_delta(close, 5), 10), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 10` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.45` | Fitness `1.11` | Turnover `20.95%` | Self-Correlation `0.4892 <= 0.70`
+
+### `2r9w7d5P` — `operating_income / close` × 3d Price Reversal (`industry`, `Decay 8`)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS` via `+10%` Sharpe rule)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_decay_linear(ts_rank(ts_backfill(operating_income / close, 15), 40) * ts_rank(-ts_delta(close, 3), 5), 8), bucket(rank(cap), range="0.1,1,0.2")), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 8` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.72` | Fitness `1.25` | Turnover `15.38%` | Self-Correlation `0.7358`
+
+### `mLdmelN5` — ROA (`operating_income / assets`) + 3d Price Reversal (`industry`, `Decay 30`)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(operating_income / assets, 60)) + rank(ts_zscore(-ts_delta(close, 3), 10)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 30` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.57` | Fitness `1.06` | Turnover `12.11%` | Self-Correlation `0.4351 <= 0.70`
+
+### `XgV7xvp0` — ROA (`operating_income / assets`) + 3d Price Reversal (`industry` Group Neutralized)
+* **Category:** Fundamental + Price (`fnd` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(operating_income / assets, 60)) + rank(ts_zscore(-ts_delta(close, 3), 10)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 40` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.56` | Fitness `1.03` | Turnover `11.12%` | Returns `5.50%` | Drawdown `3.63%` | Margin `9.89 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `PASS` | Self-Correlation `0.4518 <= 0.70`
 
 ### `zqA6rpdE` — Options 30d IV Skew (Cap-Bucket Neutralized)
 * **Category:** Options / Volatility (`option8` + `cap`)
@@ -49,23 +143,6 @@
 * **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.01` | Turnover `18.28%` | Returns `6.06%` | Drawdown `3.07%` | Margin `6.63 bps`
 * **Checks (8/8 PASS):** Sub-universe Sharpe `1.56 >= 0.76` | Self-Correlation `0.6314 <= 0.7`
 * **Yearly Sharpe:** `2019: 1.48` | `2020: 4.13` | `2021: 1.61` | `2022: 0.85` | `2023: 1.00`
-
-### `np6Xb0Rw` (`P1m`) — 50/50 P1 (120d PCR + IV Skew) + U1a Blend
-* **Category:** Options / Volatility + Price/Volume (`option8` + `pv1`)
-* **Status:** Unsubmitted (`8 / 8 PASS`)
-* **Expression:**
-  ```text
-  s1 = ts_backfill(trade_when(pcr_oi_120 < 1, implied_volatility_call_120 - implied_volatility_put_120, -1), 15);
-  event = volume > ts_mean(volume, 20);
-  s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1);
-  cap_group = bucket(rank(cap), range="0.1,1,0.2");
-  sig = group_neutralize(0.50 * rank(s1) + 0.50 * rank(s2), cap_group);
-  scale(winsorize(sig, std=2.5))
-  ```
-* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
-* **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.36` | Turnover `15.68%` | Returns `9.46%` | Drawdown `5.10%` | Margin `12.07 bps`
-* **Checks (8/8 PASS):** Sub-universe Sharpe `0.76 >= 0.76` | Self-Correlation `0.6642 < 0.7`
-* **Yearly Sharpe:** `2019: 1.48` | `2020: 1.59` | `2021: 2.09` | `2022: 2.03` | `2023: 1.61`
 
 ### `xAVQd0dq` (Tuned) — `operating_income / assets` × 3d Price Reversal
 * **Category:** Fundamental + Price (`fnd` + `pv1`)
@@ -110,6 +187,54 @@
 ---
 
 ## 2. Submitted Alphas (Recent Session)
+
+### `xAVpGe2n` — `operating_income / close` + 3d Price Reversal (50/50 Decayed Blend, `industry`, `Decay 12`)
+* **Submitted:** `12/14/2026 EST` (`12:38 PM IST` Dec 14 — 21st total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(0.5 * ts_decay_linear(ts_rank(ts_backfill(operating_income / close, 15), 40), 8) + 0.5 * ts_decay_linear(ts_zscore(-ts_delta(close, 3), 5), 8), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 12` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.74` | Fitness `1.29` | Turnover `18.67%` | Returns `10.22%` | Drawdown `3.97%` | Margin `10.95 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `1.32 >= 0.75` | Self-Correlation `0.6135 <= 0.70`
+* **Yearly Sharpe:** `2019: 2.40` | `2020: 2.68` | `2021: 1.78` | `2022: 1.81` | `2023: 0.96`
+
+### `0mx6YvK6` (`np6Xb0Rw` / `P1m`) — 50/50 P1 (120d PCR + IV Skew) + U1a Blend
+* **Submitted:** `12/13/2026 EST` (`1:13 PM IST` Dec 13 — 20th total submitted Alpha)
+* **Expression:**
+  ```text
+  s1 = ts_backfill(trade_when(pcr_oi_120 < 1, implied_volatility_call_120 - implied_volatility_put_120, -1), 15);
+  event = volume > ts_mean(volume, 20);
+  s2 = trade_when(event, -(vwap - ts_mean(vwap, 5)) / ts_std_dev(vwap, 20), -1);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(0.50 * rank(s1) + 0.50 * rank(s2), cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 15` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.36` | Turnover `15.68%` | Returns `9.46%` | Drawdown `5.10%` | Margin `12.07 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `0.76 >= 0.76` | Self-Correlation `0.6642 < 0.7`
+* **Yearly Sharpe:** `2019: 1.48` | `2020: 1.59` | `2021: 2.09` | `2022: 2.03` | `2023: 1.61`
+
+### `LLE8w9L6` — `operating_income / close` (Decayed) + 3d Price Reversal (`subindustry`, `Decay 35`)
+* **Submitted:** `12/12/2026 EST` (19th total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_decay_linear(rank(ts_zscore(ts_backfill(operating_income / close, 15), 60)), 35) + rank(ts_zscore(-ts_delta(close, 3), 10)), subindustry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 35` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.39` | Fitness `1.02` | Turnover `9.00%` | Returns `6.68%` | Drawdown `4.31%` | Margin `14.84 bps`
+* **Checks (8/8 PASS):** Self-Correlation `0.6006 <= 0.70`
+
+### `KPvrYPop` (`npmdNJwE`) — `operating_income / sharesout` + 3d Price Reversal (`market`, `Decay 15`)
+* **Submitted:** `12/11/2026 EST` (`3:30 PM IST` Dec 11 — 18th total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_rank(ts_backfill(operating_income / sharesout, 15), 60)) + rank(ts_zscore(-ts_delta(close, 3), 5)), market), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 15` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.71` | Fitness `1.30` | Turnover `15.50%` | Returns `9.00%` | Drawdown `5.56%` | Margin `11.61 bps`
+* **Checks (8/8 PASS):** Self-Correlation `0.3724 <= 0.70`
+* **Yearly Sharpe:** `2019: 2.30` | `2020: 1.96` | `2021: 2.10` | `2022: 1.84` | `2023: 0.94`
 
 ### `P0x7nJLW` (`vRYo05mG`) — Intraday `vwap - close` 90d Z-Score (Decay 60)
 * **Submitted:** `12/10/2026 EST` (`7:33 PM IST` Dec 10 — 17th total submitted Alpha)
