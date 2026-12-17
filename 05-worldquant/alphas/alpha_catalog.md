@@ -1,12 +1,34 @@
 # WorldQuant BRAIN — Alpha Discovery & Submission Catalog
 
 **Account:** `SK13724` (SACHIN KUMAR) — **Challenge - India**  
-**Last Updated:** 2026-12-02  
+**Last Updated:** 2026-12-17  
 **Timing Rules:** Daily EST rollover at **10:30 AM IST** (`12:00 AM EST`); leaderboard refreshes daily at **1:30 PM IST** (`3:00 AM EST`).
 
 ---
 
 ## 1. Unsubmitted & Ready (`8 / 8 Submission Checks PASS`)
+
+### `A1rWPNZE` — `scl12_buzz` Social Buzz + 3d Price Reversal (`industry`, `Decay 45`, `Trunc 0.04`)
+* **Category:** Social Sentiment + Price (`scl12` + `pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`, tuned from `pwxRalXX`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_decay_linear(ts_rank(ts_backfill(scl12_buzz, 15), 20), 15) + ts_rank(-ts_delta(close, 3), 10), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 45` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.77` | Fitness `1.13` | Turnover `24.30%` | Returns `9.99%` | Drawdown `4.62%` | Margin `8.22 bps`
+* **Checks (8/8 PASS):** Sub-universe Sharpe `1.38 >= 0.77` | Self-Correlation `0.6513 <= 0.70` (vs `6XGK1O6p`)
+* **Yearly Sharpe:** `2019: 0.49` | `2020: 2.06` | `2021: 2.09` | `2022: 2.43` | `2023: 1.28`
+
+### `qMY1n3KA` — Volume Surge + 3d Price Reversal (`pv1`, `subindustry`, `Decay 40`)
+* **Category:** Price / Volume (`pv1`)
+* **Status:** Unsubmitted (`8 / 8 PASS`, converted from `3q1VG1mX` via Potential PnC)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(0.7 * rank(rank(ts_zscore(-ts_delta(close, 3), 10))) + 0.3 * rank(rank(ts_zscore(ts_decay_linear(volume / ts_mean(volume, 20), 10), 5))), subindustry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 40` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.75` | Fitness `1.06` | Turnover `30.06%` | Returns `10.94%` | Self-Correlation `0.6603 <= 0.70`
 
 ### `0mx5MGr6` — `operating_income / cap` + 3d Price Reversal (`industry`, `Decay 20`)
 * **Category:** Fundamental + Price (`fnd` + `pv1`)
@@ -132,9 +154,9 @@
 * **Checks (8/8 PASS):** Sub-universe Sharpe `1.05 >= 1.05` | Self-Correlation `0.4033 <= 0.7`
 * **Yearly Sharpe:** `2019: 2.31` | `2020: 1.70` | `2021: 1.94` | `2022: 4.90` | `2023: 1.20`
 
-### `rK0eoEL8` — News + Price Regime Switcher
+### `rK0eoEL8` (`mL0Mzvd5`) — News + Price Regime Switcher
 * **Category:** News / Sentiment + Price (`nws12` + `pv1`)
-* **Status:** Unsubmitted (`8 / 8 PASS`)
+* **Status:** Blocked (`SELF_CORRELATION = 0.9313 > 0.70` vs `ZYgZAJ6x` when checked as `mL0Mzvd5` on `2026-12-16`)
 * **Expression:**
   ```text
   rank(ts_sum(vec_avg(nws12_afterhsz_sl), 40)) > 0.6 ? 1 : rank(-ts_delta(vwap, 3))
@@ -187,6 +209,89 @@
 ---
 
 ## 2. Submitted Alphas (Recent Session)
+
+### `blr7Q2Lq` (`vRp3ZpXA`) — `nws12_afterhsz_sl` (`ts_mean 120`) + 3d Reversal (`market`, `Decay 25`)
+* **Submitted:** `12/17/2026 EST` (`5:06 PM IST` Dec 17 — **28th** total submitted Alpha, `nws12_ah` Ladder Rung 1)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_mean(ts_decay_linear(vec_avg(nws12_afterhsz_sl), 15), 120)) + rank(ts_zscore(-ts_delta(close, 3), 10)), market), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 25` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.58` | Fitness `1.13` | Turnover `9.23%` | Returns `6.42%` | Drawdown `3.37%` | Margin `13.92 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.40 >= 0.68` | Self-Corr `0.6725 <= 0.70`
+* **Yearly Sharpe:** `2019: 1.16` | `2020: 2.41` | `2021: 1.26` | `2022: 2.08` | `2023: 0.72`
+
+### `npew8N8d` (`Wjoj78aQ`) — 30d IV Skew Cap-Group Neutralized (`market`, `Decay 20`)
+* **Submitted:** `12/17/2026 EST` (`5:00 PM IST` Dec 17 — **27th** total submitted Alpha, 30d IV Skew Ladder Rung 2)
+* **Expression:**
+  ```text
+  iv_skew = ts_backfill(implied_volatility_call_30 - implied_volatility_put_30, 15);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(iv_skew, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 20` | `Truncation 0.05` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `2.03` | Fitness `1.99` | Turnover `16.73%` | Returns `16.03%` | Drawdown `10.30%` | Margin `19.15 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.01 >= 0.88` | Self-Corr `0.9604` (PASS via `+10.0%` Sharpe rule over `58Ao6aqJ` `1.70`)
+* **Yearly Sharpe:** `2019: 2.18` | `2020: 1.63` | `2021: 1.36` | `2022: 4.20` | `2023: 0.57`
+
+### `rKNvJKod` (`rKNgRgX3`) — `ebitda / enterprise_value` + 5d Reversal (`industry`, `Decay 25`)
+* **Submitted:** `12/16/2026 EST` (`5:59 PM IST` Dec 16 — **26th** total submitted Alpha, `ebitda_ev` Ladder Rung 1)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(ts_delay(ts_backfill(ebitda / enterprise_value, 15), 3), 60)) + rank(ts_zscore(-ts_delta(close, 5), 10)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.25` | Fitness `1.02` | Turnover `11.27%` | Returns `8.39%` | Drawdown `8.84%` | Margin `14.88 bps`
+* **Checks (8/8 PASS):** Sub-univ `0.84 >= 0.54` | Self-Corr `0.6737 <= 0.70` (vs `LLE8w9L6`)
+* **Yearly Sharpe:** `2019: 2.02` | `2020: 2.31` | `2021: 0.43` | `2022: 1.32` | `2023: 0.63`
+
+### `j2PbdgP9` (`YPEKZE3o`) — `scl12_buzz` + 3d Price Reversal (`sector`, `Decay 45`)
+* **Submitted:** `12/16/2026 EST` (`5:56 PM IST` Dec 16 — **25th** total submitted Alpha, `A1rWPNZE` Ladder Rung 1)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(ts_decay_linear(ts_rank(ts_backfill(scl12_buzz, 15), 20), 15) + ts_rank(-ts_delta(close, 3), 10), sector), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Sector` | `Decay 45` | `Truncation 0.04` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.58` | Fitness `1.02` | Turnover `24.70%` | Returns `10.38%` | Drawdown `5.59%` | Margin `8.41 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.32 >= 0.68` | Self-Corr `0.6604 <= 0.70`
+* **Yearly Sharpe:** `2019: 0.55` | `2020: 1.70` | `2021: 2.04` | `2022: 2.22` | `2023: 0.88`
+
+### `58Ao6aqJ` (`6XoXdOaK`) — 30d IV Skew `ts_delay(..., 3)` (`market`, `Decay 15`)
+* **Submitted:** `12/16/2026 EST` (`5:49 PM IST` Dec 16 — **24th** total submitted Alpha, 30d IV Skew Ladder Rung 1)
+* **Expression:**
+  ```text
+  iv_skew = ts_delay(ts_backfill(implied_volatility_call_30 - implied_volatility_put_30, 15), 3);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(iv_skew, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 15` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.70` | Fitness `1.35` | Turnover `20.12%` | Returns `12.61%` | Drawdown `10.85%` | Margin `12.54 bps`
+* **Checks (8/8 PASS):** Self-Corr `0.4969 <= 0.70`
+* **Yearly Sharpe:** `2019: 1.80` | `2020: 1.47` | `2021: 0.87` | `2022: 3.83` | `2023: 0.32`
+
+### `N1Jx1YlE` — `0.3 * rank(ROA) + 0.7 * rank(3d Reversal)` (`industry`, `Decay 25`)
+* **Submitted:** `12/15/2026 EST` (`8:46 PM IST` Dec 15 — **23rd** total submitted Alpha, `+10%` Sharpe ladder over `le5pekr8`)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(0.3 * rank(ts_zscore(operating_income / assets, 60)) + 0.7 * rank(ts_zscore(-ts_delta(close, 3), 10)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.73` | Fitness `1.06` | Turnover `22.73%` | Returns `8.52%` | Drawdown `4.75%` | Margin `7.50 bps`
+* **Checks (8/8 PASS):** Sub-univ `0.91 >= 0.75` | Self-Corr `0.7292` (PASS via `+10%` Sharpe rule over `le5pekr8`)
+* **Yearly Sharpe:** `2019: 0.36` | `2020: 2.10` | `2021: 1.05` | `2022: 3.07` | `2023: 1.93`
+
+### `le5pekr8` — `group_rank(ROA, industry) + rank(3d Reversal)` (`industry`, `Decay 20`)
+* **Submitted:** `12/15/2026 EST` (`8:44 PM IST` Dec 15 — **22nd** total submitted Alpha)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(group_rank(ts_zscore(operating_income / assets, 120), industry) + rank(ts_zscore(-ts_delta(close, 3), 10)), industry), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 20` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.45` | Fitness `1.01` | Turnover `10.65%` | Returns `6.04%` | Drawdown `5.62%` | Margin `11.34 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.25 >= 0.63` | Self-Corr `0.5947 <= 0.70`
+* **Yearly Sharpe:** `2019: -0.12` | `2020: 0.43` | `2021: 2.41` | `2022: 3.15` | `2023: 1.26`
 
 ### `xAVpGe2n` — `operating_income / close` + 3d Price Reversal (50/50 Decayed Blend, `industry`, `Decay 12`)
 * **Submitted:** `12/14/2026 EST` (`12:38 PM IST` Dec 14 — 21st total submitted Alpha)
