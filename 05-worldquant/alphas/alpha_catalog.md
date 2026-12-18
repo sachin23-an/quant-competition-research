@@ -1,7 +1,7 @@
 # WorldQuant BRAIN — Alpha Discovery & Submission Catalog
 
 **Account:** `SK13724` (SACHIN KUMAR) — **Challenge - India**  
-**Last Updated:** 2026-12-17  
+**Last Updated:** 2026-12-18  
 **Timing Rules:** Daily EST rollover at **10:30 AM IST** (`12:00 AM EST`); leaderboard refreshes daily at **1:30 PM IST** (`3:00 AM EST`).
 
 ---
@@ -209,6 +209,31 @@
 ---
 
 ## 2. Submitted Alphas (Recent Session)
+
+### `O0M5Jdl7` (`omJ5PKr2`) — `ebitda / enterprise_value` + 3d Reversal (`market`, `Decay 25`)
+* **Submitted:** `12/18/2026 EST` (`8:51 PM IST` Dec 18 — **30th** total submitted Alpha, `ebitda_ev` Ladder Rung 2/4)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(0.3 * group_rank(ts_zscore(ts_backfill(ebitda / enterprise_value, 15), 60), market) + 0.7 * rank(ts_zscore(-ts_delta(close, 3), 10)), market), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 25` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.40` | Fitness `1.16` | Turnover `22.27%` | Returns `15.23%` | Drawdown `15.02%` | Margin `13.68 bps`
+* **Checks (8/8 PASS):** `CONCENTRATED_WEIGHT` PASS | Self-Corr `PASS`
+* **Yearly Sharpe:** `2019: 1.59` | `2020: 2.00` | `2021: 0.67` | `2022: 1.79` | `2023: 1.18`
+
+### `1YlnXWkm` (`le5egJoA`) — 30d IV Skew `ts_mean(..., 240)` Cap-Group Neutralized (`industry`, `Decay 25`)
+* **Submitted:** `12/18/2026 EST` (`8:31 PM IST` Dec 18 — **29th** total submitted Alpha, 30d IV Skew Ladder Rung 3/5)
+* **Expression:**
+  ```text
+  iv_skew = ts_mean(ts_backfill(implied_volatility_call_30 - implied_volatility_put_30, 15), 240);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(iv_skew, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.07` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `2.24` | Fitness `2.61` | Turnover `2.90%` | Returns `16.91%` | Drawdown `6.72%` | Margin `116.55 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.14 >= 0.97` | Self-Corr `0.4079 <= 0.70` (vs `npew8N8d`)
+* **Yearly Sharpe:** `2019: 2.63` | `2020: 1.87` | `2021: 1.20` | `2022: 4.20` | `2023: 1.20`
 
 ### `blr7Q2Lq` (`vRp3ZpXA`) — `nws12_afterhsz_sl` (`ts_mean 120`) + 3d Reversal (`market`, `Decay 25`)
 * **Submitted:** `12/17/2026 EST` (`5:06 PM IST` Dec 17 — **28th** total submitted Alpha, `nws12_ah` Ladder Rung 1)
