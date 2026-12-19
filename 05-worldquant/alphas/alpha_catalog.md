@@ -1,7 +1,7 @@
 # WorldQuant BRAIN — Alpha Discovery & Submission Catalog
 
 **Account:** `SK13724` (SACHIN KUMAR) — **Challenge - India**  
-**Last Updated:** 2026-12-18  
+**Last Updated:** 2026-12-19  
 **Timing Rules:** Daily EST rollover at **10:30 AM IST** (`12:00 AM EST`); leaderboard refreshes daily at **1:30 PM IST** (`3:00 AM EST`).
 
 ---
@@ -209,6 +209,31 @@
 ---
 
 ## 2. Submitted Alphas (Recent Session)
+
+### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)
+* **Submitted:** `12/19/2026 EST` (`4:39 PM IST` Dec 19 — **32nd** total submitted Alpha, `cfps_yield` Ladder Rung 1)
+* **Expression:**
+  ```text
+  scale(winsorize(group_neutralize(rank(ts_zscore(ts_delay(ts_backfill(actual_cashflow_per_share_value_quarterly / close, 15), 10), 60)) + rank(ts_zscore(-ts_delta(close, 3), 10)), market), std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 40` | `Truncation 0.06` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `1.40` | Fitness `1.26` | Turnover `9.69%` | Returns `10.11%` | Drawdown `9.05%` | Margin `20.86 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.17 >= 0.61` | Self-Corr `0.5436 <= 0.70`
+* **Yearly Sharpe:** `2019: 0.09` | `2020: 2.47` | `2021: 1.15` | `2022: 2.38` | `2023: 0.18`
+
+### `O0M9qegp` (`88E8vn3a`) — 30d IV Skew `ts_delay(..., 7)` Cap-Group Neutralized (`industry`, `Decay 25`)
+* **Submitted:** `12/19/2026 EST` (`4:35 PM IST` Dec 19 — **31st** total submitted Alpha, 30d IV Skew Ladder Rung 4/5)
+* **Expression:**
+  ```text
+  iv_skew = ts_delay(ts_backfill(implied_volatility_call_30 - implied_volatility_put_30, 15), 7);
+  cap_group = bucket(rank(cap), range="0.1,1,0.2");
+  sig = group_neutralize(iv_skew, cap_group);
+  scale(winsorize(sig, std=2.5))
+  ```
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.07` | `Pasteurization On` | `Unit Handling Verify` | `NaN Handling Off`
+* **Metrics (2019–2023):** Sharpe `2.47` | Fitness `2.52` | Turnover `15.64%` | Returns `16.30%` | Drawdown `8.70%` | Margin `20.85 bps`
+* **Checks (8/8 PASS):** Sub-univ `1.22` | Self-Corr `0.7734` (PASS via `+10.0%` Sharpe rule over `1YlnXWkm` `2.24`)
+* **Yearly Sharpe:** `2019: 3.20` | `2020: 2.07` | `2021: 1.53` | `2022: 4.56` | `2023: 1.06`
 
 ### `O0M5Jdl7` (`omJ5PKr2`) — `ebitda / enterprise_value` + 3d Reversal (`market`, `Decay 25`)
 * **Submitted:** `12/18/2026 EST` (`8:51 PM IST` Dec 18 — **30th** total submitted Alpha, `ebitda_ev` Ladder Rung 2/4)

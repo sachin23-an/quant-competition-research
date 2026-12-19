@@ -154,14 +154,13 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 
 ---
 
-## 11. `cfps_yield` Family (`actual_cashflow_per_share_value_quarterly / close` + 3d Rev) — **18 Passing (`4`-Rung Ladder!)**
+## 11. `cfps_yield` Family (`actual_cashflow_per_share_value_quarterly / close` + 3d Rev) — **18 Passing (Rung 1 Submitted as `JjWdmXlE`)**
 
 | Rung | Alpha ID | Sharpe | Min Needed (`1.10× prev`) | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|---|
-| **Rung 1** | **`9qdAJadV`** | **`1.32`** | `1.25` | `1.02` | `9.68%` | `0.6500` | `SECTOR` \| `D=35` \| `T=0.06` (`delay=4`) |
-| **Rung 2** | **`58AqakjN`** | **`1.46`** | `1.452` (`1.10×1.32`) | `1.12` | `12.01%` | `0.6643` | `INDUSTRY` \| `D=25` \| `T=0.05` (`delay=1`) |
-| **Rung 3** | **`RRlkNbe1`** | **`1.66`** | `1.606` (`1.10×1.46`) | **`1.25`** | `9.78%` | `0.6212` | `SUBINDUSTRY` \| `D=40` \| `T=0.06` (`delay=7`) |
-| **Rung 4** | **`blrWdl96`** | **`1.86`** | `1.826` (`1.10×1.66`) | **`1.21`** | `22.30%` | `Check UI` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` (`w20_80`) |
+| **Rung 1** | **`xA2mep7b` → `JjWdmXlE` (SUBMITTED)** | **`1.40`** | `1.25` | **`1.26`** | `9.69%` | **`0.5436`** | `MARKET` \| `D=40` \| `T=0.06` (`delay=10`) |
+| **Rung 2** | **`RRlkNbe1`** | **`1.66`** | `1.540` (`1.10×1.40`) | **`1.25`** | `9.78%` | `0.6212` | `SUBINDUSTRY` \| `D=40` \| `T=0.06` (`delay=7`) |
+| **Rung 3** | **`blrWdl96`** | **`1.86`** | `1.826` (`1.10×1.66`) | **`1.21`** | `22.30%` | `Check UI` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` (`w20_80`) |
 
 *(Ultra-low-SC Market/Subindustry options: **`xA2mep7b`** `1.40/1.26, SC=0.5436`, **`pwM18Xro`** `1.47/1.36, SC=0.5847`, **`1YlnowKK`** `1.55/1.51, SC=0.5965`! Alternative 3-rung path: `xA2mep7b` `1.40` → `RRlkNbe1` `1.66` → `blrWdl96` `1.86`.)*
 * **Rung 1 (`9qdAJadV`):** `scale(winsorize(group_neutralize(rank(ts_zscore(ts_delay(ts_backfill(actual_cashflow_per_share_value_quarterly / close, 15), 4), 60)) + rank(ts_zscore(-ts_delta(close, 3), 10)), sector), std=2.5))`

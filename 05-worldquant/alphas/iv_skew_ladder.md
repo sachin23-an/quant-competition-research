@@ -12,7 +12,7 @@ Submit strictly in **ascending Sharpe order** (Day 1 → Day 5) so each step cle
 | **Day 1** | **`6XoXdOaK` → `58Ao6aqJ` (SUBMITTED)** | **`1.70`** | `1.25` | `1.35` | `20.12%` | `12.61%` | `12.54 bps` | `0.4969` | `MARKET` \| `Decay 15` \| `Trunc 0.06` |
 | **Day 2** | **`Wjoj78aQ` → `npew8N8d` (SUBMITTED)** *(replaced `9qdqVlWe`, `SubU 0.51 < 0.84`)* | **`2.03`** | `1.87` (`1.10×1.70`) | **`1.99`** | `16.73%` | `16.03%` | `19.15 bps` | `0.9604` (`+10%` PASS) | `MARKET` \| `Decay 20` \| `Trunc 0.05` |
 | **Day 3** | **`le5egJoA` → `1YlnXWkm` (SUBMITTED)** *(replaced `58A8jmno`, `2.24 >= 2.233`)* | **`2.24`** | `2.233` (`1.10×2.03`) | **`2.61`** | `2.90%` | `16.91%` | `116.55 bps` | **`0.4079`** | `INDUSTRY` \| `Decay 25` \| `Trunc 0.07` |
-| **Day 4** | **`88E8vn3a`** | **`2.47`** | `2.464` (`1.10×2.24`) | **`2.52`** | `15.64%` | — | — | `0.5026` | `INDUSTRY` \| `Decay 25` \| `Trunc 0.07` |
+| **Day 4** | **`88E8vn3a` → `O0M9qegp` (SUBMITTED)** | **`2.47`** | `2.464` (`1.10×2.24`) | **`2.52`** | `15.64%` | `16.30%` | `20.85 bps` | `0.7734` (`+10%` PASS) | `INDUSTRY` \| `Decay 25` \| `Trunc 0.07` |
 | **Day 5** | **`58A8JPe6`** | **`2.84`** | `2.717` (`1.10×2.47`) | **`3.60`** | `4.20%` | `20.11%` | `95.70 bps` | `0.2968` | `INDUSTRY` \| `Decay 20` \| `Trunc 0.07` |
 
 *(Backup Rung 2 if needed: `Wjoj78aQ` `S=2.03, F=1.99, SC=0.5352` → then Day 3 `88E8NJjv` / `le5egJoA` `2.24` → Day 4 `88E8vn3a` `2.47` → Day 5 `58A8JPe6` `2.84`.)*
