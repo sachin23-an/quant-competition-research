@@ -237,6 +237,10 @@
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
 * **Metrics (2019–2023):** Sharpe `1.57` | Fitness `1.02` | Turnover `21.34%` | Returns `8.95%` | Drawdown `11.65%` | Margin `8.39 bps` | Sub-Univ `0.81 >= 0.68` | SC `0.4912 <= 0.70`
 
+### `2rXKoE75` (`cfps_disp` Analyst CFPS Dispersion + 3d Rev) — Submitted `40th` (`2026-12-21 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.90` | Fitness `1.27` | Turnover `28.74%` | Returns `12.94%` | Drawdown `8.56%` | Margin `9.00 bps` | Sub-Univ `1.22 >= 0.82` | SC `0.5214 <= 0.70`
+
 ## 2. Submitted Alphas (Recent Session)
 
 ### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)

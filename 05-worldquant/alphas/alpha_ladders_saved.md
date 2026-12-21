@@ -199,7 +199,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 ---
 
 ## 14. `cfps_disp` Family (`anl4_afv4_cfps_high - cfps_low` + 3d Rev) — **Ultra-Low SC (`0.45–0.51`)**
-* **`2rXKoE75`** (`w20_80`, `INDUSTRY D=25 T=0.06`): **`S=1.90` | `F=1.27` | `TO=28.74%` | `SC=0.5168`**
+* **`2rXKoE75` (SUBMITTED `40th`)** (`w20_80`, `INDUSTRY D=25 T=0.06`): **`S=1.90` | `F=1.27` | `TO=28.74%` | `SC=0.5168`**
 * **`MPexnr66`** (`w30_70`, `INDUSTRY D=25 T=0.06`): **`S=1.82` | `F=1.26` | `TO=21.50%` | `SC=0.4561`**
 * *(Check UI on **`mL0XnEk2`** `S=1.48, F=1.06` [`grp_rank`, `INDUSTRY D=25`] — if it passes, `mL0XnEk2` `1.48` → `2rXKoE75` `1.90` makes a 2-rung ladder!)*
 
@@ -241,7 +241,8 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | **Rung 1** | **`e7VQ5Ynz`** | **`1.25`** | `1.07` | `9.31%` | `0.4916` | `INDUSTRY` \| `D=35` \| `T=0.06` |
 | **Rung 2** | **`akQxKn5W`** | **`1.38`** | `1.25` | `10.35%` | `0.5748` | `INDUSTRY` \| `D=25` \| `T=0.06` |
 | **Rung 3** | **`9qdWlale`** | **`1.58`** | `1.4` | `11.69%` | `0.5945` | `SUBINDUSTRY` \| `D=25` \| `T=0.05` |
-| **Rung 4** | **`zq2b23P8`** | **`1.74`** | `1.43` | `15.37%` | `0.5943` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 4** | **`ZYdAzZz8`** *(upgraded over `zq2b23P8` `1.74`)* | **`1.90`** | `1.39` | `22.14%` | `0.6559` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Alt Rung 4** | **`zq2b23P8`** | **`1.74`** | `1.43` | `15.37%` | `0.5943` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 
 ## `fwd_ni_yield` Family (`adj_net_income_avg`) — **31 Passing (5-Rung Ladder)**
 
