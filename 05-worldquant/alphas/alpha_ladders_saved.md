@@ -8,7 +8,7 @@ Saved from the 50-possibility-per-alpha PnC run on **2026-12-15** (`8/8 PASS` ve
 
 | Rung | Alpha ID | Sharpe | Min Needed (`1.10× prev`) | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|---|
-| **Rung 1** | **`P0Y0b5nJ`** | **`1.44`** | `1.25` | `1.03` | `15.52%` | `0.4642` | `SUBINDUSTRY` \| `D=35` \| `T=0.06` |
+| **Rung 1** | **`P0Y0b5nJ` (SUBMITTED `48th`)** | **`1.44`** | `1.25` | `1.03` | `15.52%` | `0.4642` | `SUBINDUSTRY` \| `D=35` \| `T=0.06` |
 | **Rung 2** | **`2rXroZQ5`** | **`1.72`** | `1.584` (`1.10×1.44`) | `1.21` | `18.81%` | `0.4731` | `SUBINDUSTRY` \| `D=40` \| `T=0.06` |
 | **Rung 3** | **`E585PP61`** | **`2.01`** | `1.892` (`1.10×1.72`) | **`1.39`** | `23.94%` | `0.5763` | `SUBINDUSTRY` \| `D=40` \| `T=0.06` |
 
@@ -59,7 +59,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | Rung | Alpha ID | Sharpe | Min Needed (`1.10× prev`) | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|---|
 | **Rung 1** | **`YPEKZE3o` → `j2PbdgP9` (SUBMITTED)** | **`1.58`** | `1.25` | `1.02` | `24.70%` | `0.6604` | `SECTOR` \| `D=45` \| `T=0.04` |
-| **Rung 2** | **`3qkrdzqO`** | **`1.80`** | `1.738` (`1.10×1.58`) | `1.10` | `25.79%` | `0.6186` | `INDUSTRY` \| `D=45` \| `T=0.04` |
+| **Rung 2** | **`3qkrdzqO` (SUBMITTED `43rd`)** | **`1.80`** | `1.738` (`1.10×1.58`) | `1.10` | `25.79%` | `0.6186` | `INDUSTRY` \| `D=45` \| `T=0.04` |
 
 *(Ultra-low-SC standalone alternative: **`omJ5Qz9v`** `S=1.72, F=1.08, SC=0.5893` — `0.6 * buzz + 0.4 * rev3`, `INDUSTRY D=45 T=0.04`; or **`rKNgQEMa`** `S=1.78, F=1.15, SC=0.6836`.)*
 * **Rung 1 (`YPEKZE3o`):**
@@ -104,7 +104,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | **Rung 1** | **`rKNgRgX3` → `rKNvJKod` (SUBMITTED)** | **`1.25`** | `1.25` | `1.02` | `11.27%` | `0.6737` | `INDUSTRY` \| `D=25` \| `T=0.06` |
 | **Rung 2** | **`omJ5PKr2` → `O0M5Jdl7` (SUBMITTED)** | **`1.40`** | `1.375` | `1.16` | `22.27%` | `0.6885` | `MARKET` \| `D=25` \| `T=0.06` |
 | **Rung 3** | **`JjWE3ZXE` (SUBMITTED `37th`)** | **`1.84`** | `1.540` | **`1.46`** | `16.64%` | `0.6926` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
-| **Rung 4** | **`kqWr83O6`** | **`2.05`** | `2.024` | **`1.51`** | `23.53%` | `0.7028` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 4** | **`kqWr83O6` (SUBMITTED `42nd`)** | **`2.05`** | `2.024` | **`1.51`** | `23.53%` | `0.7028` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 
 * **Rung 1 (`rKNgRgX3`):** `scale(winsorize(group_neutralize(rank(ts_zscore(ts_delay(ts_backfill(ebitda / enterprise_value, 15), 3), 60)) + rank(ts_zscore(-ts_delta(close, 5), 10)), industry), std=2.5))`
 * **Rung 2 (`omJ5PKr2`):** `scale(winsorize(group_neutralize(0.3 * group_rank(ts_zscore(ts_backfill(ebitda / enterprise_value, 15), 60), market) + 0.7 * rank(ts_zscore(-ts_delta(close, 3), 10)), market), std=2.5))`
@@ -118,7 +118,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | Rung | Alpha ID | Sharpe | Min Needed (`1.10× prev`) | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|---|
 | **Rung 1** | **`vRp3ZpXA` → `blr7Q2Lq` (SUBMITTED)** | **`1.58`** | `1.25` | `1.13` | `9.23%` | `0.6725` | `MARKET` \| `D=25` \| `T=0.06` (`ts_mean 120`) |
-| **Rung 2** | **`6XovKdQP`** | **`1.77`** | `1.738` (`1.10×1.58`) | `1.07` | `7.93%` | **`0.4551`** | `SUBINDUSTRY` \| `D=30` \| `T=0.06` (`ts_mean 80`) |
+| **Rung 2** | **`6XovKdQP` (SUBMITTED `44th`)** | **`1.77`** | `1.738` (`1.10×1.58`) | `1.07` | `7.93%` | **`0.4551`** | `SUBINDUSTRY` \| `D=30` \| `T=0.06` (`ts_mean 80`) |
 | **Rung 3** | **`Vkmg06AM`** | **`1.97`** | `1.947` (`1.10×1.77`) | **`1.15`** | `18.28%` | **`0.4741`** | `SUBINDUSTRY` \| `D=30` \| `T=0.06` (`ts_mean 20`) |
 
 *(Extra strong reserves from same run: **`9qdLW8R9`** `S=1.94, F=1.25, SC=0.4923` [`ts_mean 40`, `SUBINDUSTRY D=30`], **`vRp32gZb`** `S=1.89, F=1.25, SC=0.5508` [`ts_mean 60`, `INDUSTRY D=25`], **`N1JvVZx8`** `S=1.62, F=1.06, SC=0.6792` [`ts_mean 20`, `MARKET D=25`], plus **`qMYoOYaV`** `S=2.02, F=1.46` [`ts_mean 40`, `SECTOR D=30` — check UI checks].)*
@@ -146,7 +146,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | Rung | Alpha ID | Sharpe | Min Needed (`1.10× prev`) | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|---|
 | **Rung 1** | **`9qdAqpoK` (SUBMITTED `39th`)** | **`1.57`** | `1.25` | `1.02` | `21.34%` | **`0.4912`** | `INDUSTRY` \| `D=25` \| `T=0.06` |
-| **Rung 2** | **`ZYdWROrQ`** | **`1.92`** | `1.727` (`1.10×1.57`) | **`1.24`** | `25.87%` | `0.6485` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 2** | **`ZYdWROrQ` (SUBMITTED `45th`)** | **`1.92`** | `1.727` (`1.10×1.57`) | **`1.24`** | `25.87%` | `0.6485` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 
 *(Alternatives: `1Ylnk1x6` `S=1.62, F=1.06, SC=0.5208`, `0mNQV0wK` `S=1.63, F=1.04, SC=0.5307`, `O0M51J2J` `S=1.81, F=1.20, SC=0.7012`.)*
 * **Rung 1 (`9qdAqpoK`):** `scale(winsorize(group_neutralize(signed_power(ts_zscore(ts_backfill(implied_volatility_call_30 - implied_volatility_call_120, 15), 20), 0.5) + signed_power(ts_zscore(-ts_delta(close, 3), 10), 0.5), industry), std=2.5))`
@@ -212,8 +212,8 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 |---|---|---|---|---|---|---|
 | **Rung 1** | **`O0M7v3Rv` (SUBMITTED `35th`)** | **`1.25`** | `1.16` | `8.94%` | `0.6248` | `INDUSTRY` \| `D=25` \| `T=0.06` |
 | **Rung 2** | **`YPE7dnNv` (SUBMITTED `36th`)** | **`1.38`** | `1.31` | `8.80%` | `0.5804` | `MARKET` \| `D=35` \| `T=0.06` |
-| **Rung 3** | **`6XolbX0O`** | **`1.57`** | `1.63` | `12.12%` | `0.6473` | `MARKET` \| `D=25` \| `T=0.05` |
-| **Rung 4** | **`78vjV60x`** | **`1.76`** | `1.43` | `8.98%` | `0.5536` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 3** | **`6XolbX0O` (SUBMITTED `41st`)** | **`1.57`** | `1.63` | `12.12%` | `0.6473` | `MARKET` \| `D=25` \| `T=0.05` |
+| **Rung 4** | **`78vjV60x` (SUBMITTED `46th`)** | **`1.76`** | `1.43` | `8.98%` | `0.5536` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 | **Rung 5** | **`QPN7rNXK`** | **`1.94`** | `1.79` | `10.00%` | `0.6176` | `INDUSTRY` \| `D=25` \| `T=0.06` |
 | **Rung 6** | **`npe7wLeE`** | **`2.32`** | `1.75` | `23.05%` | `0.6869` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 
@@ -259,3 +259,22 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|
 | **Rung 1** | **`qMYErOzP`** | **`1.28`** | `1.02` | `20.69%` | `0.6448` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+
+## `eps_coverage` Family (`anl4_afv4_eps_number`) — **3 Passing (1-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`78vovMNL`** | **`1.61`** | `1.03` | `7.18%` | `Check UI` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+
+## `cfps_coverage` Family (`anl4_afv4_cfps_number`) — **1 Passing (1-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`E58VjPRK` (SUBMITTED `47th`)** | **`1.56`** | `1.04` | `28.03%` | `0.391` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+
+## `ni_ft_yield` Family (`anl4_adjusted_netincome_ft`) — **4 Passing (2-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`QPNvJGdX`** | **`1.27`** | `1.03` | `17.33%` | `0.6606` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 2** | **`2rXA0g0J`** | **`1.54`** | `1.12` | `24.70%` | `0.6705` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |

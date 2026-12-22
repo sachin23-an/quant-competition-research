@@ -241,6 +241,38 @@
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
 * **Metrics (2019–2023):** Sharpe `1.90` | Fitness `1.27` | Turnover `28.74%` | Returns `12.94%` | Drawdown `8.56%` | Margin `9.00 bps` | Sub-Univ `1.22 >= 0.82` | SC `0.5214 <= 0.70`
 
+### `6XolbX0O` (`fwd_eps_yield` Rung 3/6) — Submitted `41st` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Market` | `Decay 25` | `Truncation 0.05`
+* **Metrics (2019–2023):** Sharpe `1.57` | Fitness `1.63` | Turnover `12.12%` | Returns `13.54%` | Drawdown `7.03%` | Margin `22.33 bps` | Sub-Univ `1.27 >= 0.68` | SC `0.9055` (`+10%` PASS)
+
+### `kqWr83O6` (`ebitda_ev` Rung 4/4 Finale) — Submitted `42nd` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `2.05` | Fitness `1.51` | Turnover `23.53%` | Returns `12.79%` | Drawdown `5.77%` | Margin `10.87 bps` | Sub-Univ `1.30` PASS | SC `0.9649` (`+10%` PASS)
+
+### `3qkrdzqO` (`A1rWPNZE` `scl12_buzz` Rung 2/2 Finale) — Submitted `43rd` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 45` | `Truncation 0.04`
+* **Metrics (2019–2023):** Sharpe `1.80` | Fitness `1.10` | Turnover `25.79%` | Returns `9.56%` | Drawdown `4.57%` | Margin `7.41 bps` | Sub-Univ `1.67` PASS | SC `0.9321` (`+10%` PASS)
+
+### `6XovKdQP` (`nws12_ah` Rung 2/3) — Submitted `44th` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.77` | Fitness `1.07` | Turnover `7.93%` | Returns `4.53%` | Drawdown `2.44%` | Margin `11.42 bps` | Sub-Univ `1.48` PASS | SC `0.7088` (`+10%` PASS)
+
+### `ZYdWROrQ` (`call_30_120` Rung 2/2 Finale) — Submitted `45th` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.92` | Fitness `1.24` | Turnover `25.87%` | Returns `10.82%` | Drawdown `9.64%` | Margin `8.36 bps` | Sub-Univ `0.94` PASS | SC `0.8976` (`+10%` PASS)
+
+### `78vjV60x` (`fwd_eps_yield` Rung 4/6) — Submitted `46th` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.76` | Fitness `1.43` | Turnover `8.98%` | Returns `8.22%` | Drawdown `6.35%` | Margin `18.31 bps` | Sub-Univ `1.25` PASS | SC `0.8496` (`+10%` PASS)
+
+### `E58VjPRK` (`cfps_coverage` Rung 1) — Submitted `47th` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.56` | Fitness `1.04` | Turnover `28.03%` | Returns `12.54%` | Drawdown `9.40%` | Margin `8.95 bps` | Sub-Univ `1.44` PASS | SC `0.3910 <= 0.70`
+
+### `P0Y0b5nJ` (`E5NpGGYP` 30d Call IV Rung 1/3) — Submitted `48th` (`2026-12-22 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 35` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.44` | Fitness `1.03` | Turnover `15.52%` | Returns `7.99%` | Drawdown `6.71%` | Margin `10.29 bps` | Sub-Univ `0.97 >= 0.62` | SC `<= 0.70` PASS
+
 ## 2. Submitted Alphas (Recent Session)
 
 ### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)
