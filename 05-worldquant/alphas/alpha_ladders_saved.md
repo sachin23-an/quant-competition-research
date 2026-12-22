@@ -278,3 +278,33 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 |---|---|---|---|---|---|---|
 | **Rung 1** | **`QPNvJGdX`** | **`1.27`** | `1.03` | `17.33%` | `0.6606` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 | **Rung 2** | **`2rXA0g0J`** | **`1.54`** | `1.12` | `24.70%` | `0.6705` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+
+## `vrp_120` Family (`implied_volatility_call_120 - parkinson_volatility_120`) — **20 Passing (3-Rung Ultra-Low-SC Ladder, `SC 0.42–0.56`)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`2rX9mMZw`** | **`1.51`** | `1.01` | `19.77%` | `0.5566` | `INDUSTRY` \| `D=25` |
+| **Rung 2** | **`LLmEdxEM`** | **`1.73`** | `1.23` | `16.62%` | `0.5005` | `SUBINDUSTRY` \| `D=35` |
+| **Rung 3** | **`A1rePm8Q`** | **`2.17`** | **`1.81`** | `17.47%` | **`0.4268`** | `INDUSTRY` \| `D=35` |
+
+*(Alt high-SC-safe singles: `1YlOd27k` `S=2.03, F=1.66, SC=0.4448` | `RRl9173g` `S=1.98, F=1.52, SC=0.4200` | `2rX9pzA5` `S=1.58, F=1.38, SC=0.5008`)*
+
+## `fwd_div_yield` Family (`anl4_afv4_div_mean / close`) — **6 Passing (`SC 0.75–0.81` vs existing portfolio)**
+
+| Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---:|---:|---:|---:|---|
+| **`O0MRj2q7`** | **`1.46`** | `1.08` | `18.96%` | `0.7719` | `INDUSTRY` \| `D=25` |
+| **`KP5v5Qwj`** | **`1.33`** | `1.13` | `13.39%` | `0.7769` | `INDUSTRY` \| `D=20` |
+| **`9qd83k7d`** | **`1.32`** | `1.08` | `21.92%` | `0.8107` | `MARKET` \| `D=25` |
+| **`wp22ggrQ`** | **`1.29`** | `1.12` | `9.98%` | `0.7552` | `INDUSTRY` \| `D=25` |
+| **`78vvE2jv`** | **`1.28`** | `1.11` | `9.66%` | `0.7554` | `INDUSTRY` \| `D=25` |
+| **`9qdd0o09`** | **`1.28`** | `1.08` | `10.68%` | `0.7536` | `INDUSTRY` \| `D=25` |
+
+## `open_close_gap` Family (`(open - close) / close`) — **4 Passing (`SC 0.78–0.83` vs existing portfolio)**
+
+| Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---:|---:|---:|---:|---|
+| **`LLmmqEAe`** | **`1.72`** | `1.02` | `34.80%` | `0.8285` | `SUBINDUSTRY` \| `D=30` |
+| **`d533glLY`** | **`1.71`** | `1.00` | `35.21%` | `0.8128` | `SUBINDUSTRY` \| `D=30` |
+| **`58AA9EZ6`** | **`1.67`** | `1.00` | `35.65%` | `0.7851` | `SUBINDUSTRY` \| `D=30` |
+| **`XgvvPY6m`** | **`1.64`** | `1.01` | `36.00%` | `0.8300` | `INDUSTRY` \| `D=25` |
