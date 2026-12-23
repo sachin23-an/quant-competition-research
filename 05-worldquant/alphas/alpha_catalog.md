@@ -301,6 +301,10 @@
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 35` | `Truncation 0.06`
 * **Metrics (2019–2023):** Sharpe `2.17` | Fitness `1.81` | Turnover `17.47%` | SC `0.4268` (`+10%` PASS)
 
+### `rKNwpZpE` (`70% af_div_yield + 30% rev3`) — Submitted `56th` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.39` | Fitness `1.08` | Turnover `7.38%` | SC `<= 0.70` PASS
+
 ## 2. Submitted Alphas (Recent Session)
 
 ### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)
