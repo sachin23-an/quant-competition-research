@@ -284,8 +284,8 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
 |---|---|---|---|---|---|---|
 | **Rung 1** | **`2rX9mMZw` (SUBMITTED `52nd`)** | **`1.51`** | `1.01` | `19.77%` | `0.5566` | `INDUSTRY` \| `D=25` |
-| **Rung 2** | **`LLmEdxEM`** | **`1.73`** | `1.23` | `16.62%` | `0.5005` | `SUBINDUSTRY` \| `D=35` |
-| **Rung 3** | **`A1rePm8Q`** | **`2.17`** | **`1.81`** | `17.47%` | **`0.4268`** | `INDUSTRY` \| `D=35` |
+| **Rung 2** | **`LLmEdxEM` (SUBMITTED `54th`)** | **`1.73`** | `1.23` | `16.62%` | `0.5005` | `SUBINDUSTRY` \| `D=35` |
+| **Rung 3** | **`A1rePm8Q` (SUBMITTED `55th`)** | **`2.17`** | **`1.81`** | `17.47%` | **`0.4268`** | `INDUSTRY` \| `D=35` |
 
 *(Alt high-SC-safe singles: `1YlOd27k` `S=2.03, F=1.66, SC=0.4448` | `RRl9173g` `S=1.98, F=1.52, SC=0.4200` | `2rX9pzA5` `S=1.58, F=1.38, SC=0.5008`)*
 
@@ -320,7 +320,7 @@ Because `xAVpGe2n` (`1.74`) and `N1Jx1YlE` (`1.73`) are already submitted, lower
 | **`P0YAgO17`** | **`2.25`** | **`2.27`** | `11.73%` | `0.8005` | `SUBINDUSTRY` \| `D=25` \| `T=0.05` |
 | **`kqWYJerz`** | **`2.13`** | **`2.08`** | `10.03%` | `0.7994` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 | **`P0YA27Jw`** | **`2.13`** | **`2.23`** | `13.53%` | `0.8017` | `INDUSTRY` \| `D=20` \| `T=0.05` |
-| **`e7VWG7ag`** | **`2.07`** | **`1.91`** | `9.28%` | `0.7579` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **`e7VWG7ag` (SUBMITTED `53rd`)** | **`2.07`** | **`1.91`** | `9.28%` | `0.7579` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 | **`LLm2zP21`** | **`2.03`** | **`2.09`** | `10.93%` | `0.7854` | `INDUSTRY` \| `D=25` \| `T=0.06` |
 | **`XgvOJG8a`** | **`2.03`** | **`2.13`** | `11.10%` | `0.7845` | `INDUSTRY` \| `D=25` \| `T=0.05` |
 

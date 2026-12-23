@@ -289,6 +289,18 @@
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
 * **Metrics (2019–2023):** Sharpe `1.51` | Fitness `1.01` | Turnover `19.77%` | Returns `8.80%` | Drawdown `4.56%` | Margin `8.90 bps` | Sub-Univ `0.84 >= 0.65` | SC `0.6146 <= 0.70`
 
+### `e7VWG7ag` (`af_cfps_yield` Breakout) — Submitted `53rd` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `2.07` | Fitness `1.91` | Turnover `9.28%` | Returns `10.59%` | Drawdown `5.12%` | Margin `22.82 bps` | Sub-Univ `1.41 >= 0.90` | SC `0.7579` (`+10%` PASS)
+
+### `LLmEdxEM` (`vrp_120` Rung 2/3) — Submitted `54th` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 35` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.73` | Fitness `1.23` | Turnover `16.62%` | SC `0.5005` (`+10%` PASS)
+
+### `A1rePm8Q` (`vrp_120` Rung 3/3 Finale) — Submitted `55th` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 35` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `2.17` | Fitness `1.81` | Turnover `17.47%` | SC `0.4268` (`+10%` PASS)
+
 ## 2. Submitted Alphas (Recent Session)
 
 ### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)
