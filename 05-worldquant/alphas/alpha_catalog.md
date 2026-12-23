@@ -273,6 +273,22 @@
 * **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 35` | `Truncation 0.06`
 * **Metrics (2019–2023):** Sharpe `1.44` | Fitness `1.03` | Turnover `15.52%` | Returns `7.99%` | Drawdown `6.71%` | Margin `10.29 bps` | Sub-Univ `0.97 >= 0.62` | SC `<= 0.70` PASS
 
+### `QPN7rNXK` (`fwd_eps_yield` Rung 5/6) — Submitted `49th` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.94` | Fitness `1.79` | Turnover `10.00%` | Returns `10.61%` | Drawdown `6.56%` | Margin `21.21 bps` | Sub-Univ `1.32 >= 0.84` | SC `0.9096` (`+10%` PASS)
+
+### `npe7wLeE` (`fwd_eps_yield` Rung 6/6 Finale) — Submitted `50th` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `2.32` | Fitness `1.75` | Turnover `23.05%` | Returns `13.09%` | Drawdown `4.12%` | Margin `11.36 bps` | Sub-Univ `1.55 >= 1.00` | SC `0.8146` (`+10%` PASS)
+
+### `Vkmg06AM` (`nws12_ah` Rung 3/3 Finale) — Submitted `51st` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Subindustry` | `Decay 30` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.97` | Fitness `1.15` | Turnover `18.28%` | Returns `6.21%` | Drawdown `3.63%` | Margin `6.79 bps` | Sub-Univ `1.57 >= 0.85` | SC `0.5730 <= 0.70`
+
+### `2rX9mMZw` (`vrp_120` Rung 1/3) — Submitted `52nd` (`2026-12-23 EST`)
+* **Settings:** `USA` | `TOP3000` | `Delay 1` | `Industry` | `Decay 25` | `Truncation 0.06`
+* **Metrics (2019–2023):** Sharpe `1.51` | Fitness `1.01` | Turnover `19.77%` | Returns `8.80%` | Drawdown `4.56%` | Margin `8.90 bps` | Sub-Univ `0.84 >= 0.65` | SC `0.6146 <= 0.70`
+
 ## 2. Submitted Alphas (Recent Session)
 
 ### `JjWdmXlE` (`xA2mep7b`) — `actual_cashflow_per_share_value_quarterly / close` + 3d Reversal (`market`, `Decay 40`)
