@@ -377,3 +377,36 @@ Top Sharpe hits: `58A1nd8N` (`1.69/1.11`), `2rXx8pNN` (`1.63/1.12`), `kqWMEjrg` 
 | **Rung 2** | **`zq2n5JXV`** | **`1.56`** | `1.08` | `24.25%` | `0.6748` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
 
 Top Sharpe hits: `mL0WqxMX` (`1.65/1.17`), `zq2n5JXV` (`1.56/1.08`), `XgvAkjlx` (`1.39/1.06`)
+
+
+## `oi_ev` Family (`operating_income / enterprise_value`) — **11 Passing (3-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`A1rX6evW`** | **`1.38`** | `1.17` | `13.38%` | `Check UI` | `SECTOR` \| `D=30` \| `T=0.06` |
+| **Rung 2** | **`1Yl31kZM`** | **`1.67`** | `1.29` | `16.12%` | `Check UI` | `INDUSTRY` \| `D=15` \| `T=0.04` |
+| **Rung 3** | **`O0MdY0n1`** | **`1.84`** | `1.29` | `26.71%` | `Check UI` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+
+Top Sharpe hits: `N1JE90VX` (`1.87/1.28`), `KP5Aa3k1` (`1.86/1.24`), `O0MdY0n1` (`1.84/1.29`), `e7VMpKAE` (`1.78/1.22`), `qMY2ZPLE` (`1.78/1.28`)
+
+
+## `ebitda_cap` Family (`ebitda / cap`) — **43 Passing (5-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`1Yl3xYrR`** | **`1.29`** | `1.05` | `9.18%` | `Check UI` | `INDUSTRY` \| `D=35` \| `T=0.06` |
+| **Rung 2** | **`d53JY6VJ`** | **`1.43`** | `1.19` | `7.91%` | `Check UI` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+| **Rung 3** | **`A1rXE0wd`** | **`1.59`** | `1.28` | `9.55%` | `Check UI` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 4** | **`vRp77jVr`** | **`1.75`** | `1.5` | `11.92%` | `Check UI` | `SUBINDUSTRY` \| `D=30` \| `T=0.06` |
+| **Rung 5** | **`1Yl3A5Xm`** | **`2.04`** | `1.6` | `23.42%` | `Check UI` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+
+Top Sharpe hits: `xA27oKbb` (`2.15/1.52`), `omJjPo7v` (`2.12/1.58`), `XgvZN9m5` (`2.06/1.54`), `xA27p0vg` (`2.05/1.6`), `1Yl3A5Xm` (`2.04/1.6`)
+
+
+## `div_median_yield` Family (`anl4_afv4_div_median / close`) — **14 Passing (1-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`ZYd8PJn0`** | **`1.34`** | `1.14` | `13.40%` | `Check UI` | `INDUSTRY` \| `D=20` \| `T=0.05` |
+
+Top Sharpe hits: `wp2dzQx6` (`1.61/1.25`), `A1rpaV7g` (`1.61/1.19`), `LLmvbwGn` (`1.53/1.07`), `le5nZnOl` (`1.47/1.09`), `2rXgnw7N` (`1.47/1.32`)
