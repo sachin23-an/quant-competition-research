@@ -24,6 +24,7 @@ DEFAULT_TARGETS = [
 ]
 
 READY_MD = Path(__file__).resolve().parent.parent / "05-worldquant" / "alphas" / "ready_for_tomorrow.md"
+CI_DONE_FILE = Path(__file__).resolve().parent.parent / "05-worldquant" / "alphas" / "ci_completed_keys.txt"
 
 
 def headless_auth() -> requests.Session:
@@ -61,7 +62,18 @@ def load_completed_keys() -> set[tuple[str, str, int]]:
                 dec = 0
             if expr and neut:
                 keys.add((expr, neut, dec))
+    if CI_DONE_FILE.exists():
+        for line in CI_DONE_FILE.read_text(encoding="utf-8").splitlines():
+            parts = line.split("\t")
+            if len(parts) == 3:
+                keys.add((parts[0], parts[1], int(parts[2])))
     return keys
+
+
+def save_completed_key(expr: str, neut: str, dec: int) -> None:
+    CI_DONE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with CI_DONE_FILE.open("a", encoding="utf-8") as f:
+        f.write(f"{expr.strip()}\t{neut.upper()}\t{int(dec)}\n")
 
 
 def check_alpha_readonly(sess: requests.Session, alpha_id: str) -> tuple[bool, float | None, str]:
@@ -153,6 +165,7 @@ def main() -> None:
                 fit = res.get("fitness")
                 print(f"[{idx}/{len(queue)}] [{res.get('target')}] {aid} | {st} | S={sh} F={fit}", flush=True)
                 if st == "COMPLETE" and aid != "-":
+                    save_completed_key(res.get("expression", ""), res.get("neutralization", ""), int(res.get("decay") or 0))
                     try:
                         sh_f, fit_f = float(sh or 0), float(fit or 0)
                     except ValueError:
