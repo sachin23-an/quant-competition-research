@@ -1,0 +1,47 @@
+name: BRAIN Auto Researcher (Free Tier)
+
+on:
+  schedule:
+    # 20:30 UTC = 02:00 AM IST (off-peak BRAIN queue)
+    - cron: '30 20 * * *'
+  workflow_dispatch:
+    inputs:
+      max_minutes:
+        description: 'Max runtime in minutes'
+        required: false
+        default: '50'
+
+permissions:
+  contents: write
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests openai
+
+      - name: Run headless BRAIN auto-researcher
+        env:
+          BRAIN_EMAIL: ${{ secrets.BRAIN_EMAIL }}
+          BRAIN_PASSWORD: ${{ secrets.BRAIN_PASSWORD }}
+        run: |
+          python local-agent/auto_researcher_ci.py --per-target 50 --max-minutes "${{ github.event.inputs.max_minutes || '50' }}"
+
+      - name: Commit and push updated results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add local-agent/brain_runs.csv 05-worldquant/alphas/ready_for_tomorrow.md
+          git diff --cached --quiet || git commit -m "chore(ci): auto-research run results"
+          git push
