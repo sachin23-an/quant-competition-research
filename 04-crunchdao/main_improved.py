@@ -50,14 +50,15 @@ def _select_top_features(X_df: pd.DataFrame, y: np.ndarray, top_k: int = 100) ->
     return [feature_cols[i] for i in top_idx]
 
 
-def _neutralize_light(X: np.ndarray, ref_cols: np.ndarray) -> np.ndarray:
+def _neutralize_light(X: np.ndarray, ref_cols: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Lightweight neutralization: residualize X against a small set of reference
-    features (top features by IC) via one OLS fit. Much cheaper than 200x200."""
+    features (top features by IC) via one OLS fit. Returns (X_neut, coef_matrix)."""
     if ref_cols.shape[1] == 0:
-        return X
+        return X, np.zeros((0, X.shape[1]), dtype=np.float32)
     reg = LinearRegression(fit_intercept=False)
     reg.fit(ref_cols, X)
-    return X - ref_cols @ reg.coef_
+    coef = reg.coef_.T.astype(np.float32)
+    return X - ref_cols @ coef, coef
 
 
 def train(
@@ -75,23 +76,20 @@ def train(
 
     moons_tr = X_train.loc[mask, "moon"].values
 
-    # Load ONLY selected columns to save memory
-    X_tr = X_train.loc[mask, feature_cols_all].to_numpy(dtype=np.float32, copy=True)
-    X_tr = np.where(np.isfinite(X_tr), X_tr, np.float32(0.0))
-
     y_raw = y_train.loc[mask, "target"].values.astype(np.float32)
     y_tr_s = _per_moon_zscore(y_raw, moons_tr)
     y_tr_s = np.where(np.isfinite(y_tr_s), y_tr_s, np.float32(0.0))
 
     # ---- Step 1: Feature selection — top 100 by |IC| (DataFrame-level, low memory) ----
     sel_cols = _select_top_features(X_train.loc[mask, feature_cols_all], y_tr_s, top_k=100)
-    sel_idx = [feature_cols_all.index(c) for c in sel_cols]
-    X_tr_sel = X_tr[:, sel_idx]
+    ref_cols = sel_cols[:10]
+    X_tr_sel = X_train.loc[mask, sel_cols].to_numpy(dtype=np.float32, copy=True)
+    X_tr_sel = np.where(np.isfinite(X_tr_sel), X_tr_sel, np.float32(0.0))
+    X_tr_ref = X_tr_sel[:, :10]
     print(f"Selected {len(sel_cols)} features by |IC|")
 
     # ---- Step 2: Light neutralization — residualize against top 10 reference features ----
-    ref_idx = sel_idx[:10]
-    X_tr_neut = _neutralize_light(X_tr_sel, X_tr[:, ref_idx])
+    X_tr_neut, neut_coef = _neutralize_light(X_tr_sel, X_tr_ref)
     X_tr_neut = np.where(np.isfinite(X_tr_neut), X_tr_neut, np.float32(0.0))
 
     # ---- Step 3: Base models ----
@@ -125,7 +123,7 @@ def train(
     # Weights tuned to favor LGBM slightly, with Ridge as stabilizer
     blend_weights = {"ridge": 0.25, "lgb": 0.75}
 
-    del X_tr, X_tr_sel, X_tr_neut, y_tr_s
+    del X_tr_sel, X_tr_ref, X_tr_neut, y_tr_s
     gc.collect()
 
     os.makedirs(model_directory_path, exist_ok=True)
@@ -135,7 +133,8 @@ def train(
             "ridge": ridge_model,
             "lgb_models": lgb_models,
             "feature_cols": sel_cols,
-            "ref_cols": [feature_cols_all[i] for i in ref_idx],
+            "ref_cols": ref_cols,
+            "neut_coef": neut_coef,
             "blend_weights": blend_weights,
         },
         model_path,
@@ -159,12 +158,11 @@ def infer(
     X_te = X_test[feature_cols].to_numpy(dtype=np.float32, copy=True)
     X_te = np.where(np.isfinite(X_te), X_te, np.float32(0.0))
 
-    # Apply same light neutralization as train
+    # Apply same saved light neutralization from train (row-independent, no test leakage)
     X_ref = X_test[ref_cols].to_numpy(dtype=np.float32, copy=True)
     X_ref = np.where(np.isfinite(X_ref), X_ref, np.float32(0.0))
-    reg = LinearRegression(fit_intercept=False)
-    reg.fit(X_ref, X_te)
-    X_te_neut = X_te - X_ref @ reg.coef_
+    neut_coef = bundle["neut_coef"]
+    X_te_neut = X_te - X_ref @ neut_coef
     X_te_neut = np.where(np.isfinite(X_te_neut), X_te_neut, np.float32(0.0))
 
     p_ridge = bundle["ridge"].predict(X_te_neut)

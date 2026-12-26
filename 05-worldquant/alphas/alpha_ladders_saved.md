@@ -410,3 +410,23 @@ Top Sharpe hits: `xA27oKbb` (`2.15/1.52`), `omJjPo7v` (`2.12/1.58`), `XgvZN9m5` 
 | **Rung 1** | **`ZYd8PJn0`** | **`1.34`** | `1.14` | `13.40%` | `Check UI` | `INDUSTRY` \| `D=20` \| `T=0.05` |
 
 Top Sharpe hits: `wp2dzQx6` (`1.61/1.25`), `A1rpaV7g` (`1.61/1.19`), `LLmvbwGn` (`1.53/1.07`), `le5nZnOl` (`1.47/1.09`), `2rXgnw7N` (`1.47/1.32`)
+
+
+## `ret_cap` Family (`retained_earnings / cap`) — **2 Passing (2-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`9qdNKRxV`** | **`1.48`** | `1.0` | `22.51%` | `0.7955` | `INDUSTRY` \| `D=25` \| `T=0.06` |
+| **Rung 2** | **`blreM9xq`** | **`1.69`** | `1.08` | `26.55%` | `0.8195` | `SUBINDUSTRY` \| `D=30` \| `T=0.05` |
+
+Top Sharpe hits: `blreM9xq` (`1.69/1.08`), `9qdNKRxV` (`1.48/1.0`)
+
+
+## `eps_growth_gap` Family (`(anl4_afv4_eps_mean - anl4_af_eps_value) / close`) — **14 Passing (2-Rung Ladder)**
+
+| Rung | Alpha ID | Sharpe | Fitness | Turnover | SC | Settings |
+|---|---|---|---|---|---|---|
+| **Rung 1** | **`kqWzQ8KO`** | **`1.25`** | `1.06` | `9.58%` | `0.4698` | `MARKET` \| `D=30` \| `T=0.06` |
+| **Rung 2** | **`le5o79Z2`** | **`1.39`** | `1.0` | `8.97%` | `0.4849` | `INDUSTRY` \| `D=35` \| `T=0.06` |
+
+Top Sharpe hits: `npeL78Oq` (`1.76/1.09`), `le5o3Zxl` (`1.69/1.07`), `1YlrwEJJ` (`1.67/1.05`), `1YlrdOrm` (`1.64/1.06`), `78vej1J8` (`1.59/1.05`)

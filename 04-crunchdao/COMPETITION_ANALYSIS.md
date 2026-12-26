@@ -86,15 +86,16 @@
 
 ---
 
-## 5. Cloud Run History (checked 2026-12-13)
+## 5. Cloud Run History (checked 2026-12-23)
 
 | Run ID | Subm # | Status | Duration | Created At | Prediction Score | Selection |
 |--------|--------|--------|----------|------------|------------------|-----------|
+| 151198 | 2 | completed successfully | 0:00:39 | 2026-12-20 23:40:27 | (none) | selectable |
+| 147678 | 2 | completed successfully | 0:00:36 | 2026-12-14 05:48:17 | (none) | selected (from prev. round) |
 | 144815 | 2 | completed successfully | 0:22:01 | 2026-12-06 22:35:36 | (none) — scoring | selectable |
-| 143008 | 2 | completed successfully | 0:02:55 | 2026-12-06 08:19:35 | **+0.02462** (id: 117980, successful) | selectable |
-| 142729 | 1 | completed successfully | 0:01:05 | 2026-12-03 19:12:01 | -0.00187 | selectable |
-
-**Leaderboard Rank:** `unranked` (target: 'Prediction')
+| 143008 | 2 | completed successfully | 0:02:55 | 2026-12-06 08:19:35 | **+0.02462** (id: 117980, successful) | **SELECTED FOR THIS ROUND** |
+**Leaderboard Rank:** `unranked` (target: 'Prediction'). Public leaderboard shows **0 results** — no participants ranked yet.
+**Local Validation (2026-12-23):** `main.py` (Submission #2) confirmed best model locally (+0.0174 IC, +0.660 Sharpe on 60-moon subset). All v3/v4 variants underperform locally. Did NOT push `main_improved.py`.
 
 ---
 
@@ -102,7 +103,7 @@
 
 **CLI:** `D:\Projects\Quant\quant-competition-research\.venv\Scripts\crunch.exe`
 
-**Quotas (as of 2026-12-13):**
+**Quotas (as of 2026-12-23):**
 - Compute remaining: `15:00:00`
 - Daily submissions: `10/10` remaining
 - Code size limit: `5 GiB`
