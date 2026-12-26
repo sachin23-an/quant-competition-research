@@ -2,14 +2,15 @@ name: BRAIN Auto Researcher (Free Tier)
 
 on:
   schedule:
-    # 20:30 UTC = 02:00 AM IST (off-peak BRAIN queue)
+    # Twice daily (02:00 AM IST & 02:00 PM IST) -> ~60 min/day = ~1,800 min/mo (within 2,000 free min)
     - cron: '30 20 * * *'
+    - cron: '30 8 * * *'
   workflow_dispatch:
     inputs:
       max_minutes:
         description: 'Max runtime in minutes'
         required: false
-        default: '50'
+        default: '30'
 
 permissions:
   contents: write
@@ -36,7 +37,7 @@ jobs:
           BRAIN_EMAIL: ${{ secrets.BRAIN_EMAIL }}
           BRAIN_PASSWORD: ${{ secrets.BRAIN_PASSWORD }}
         run: |
-          python local-agent/auto_researcher_ci.py --per-target 50 --max-minutes "${{ github.event.inputs.max_minutes || '50' }}"
+          python local-agent/auto_researcher_ci.py --per-target 50 --max-minutes "${{ github.event.inputs.max_minutes || '30' }}"
 
       - name: Commit and push updated results
         run: |

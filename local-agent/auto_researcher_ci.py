@@ -13,11 +13,12 @@ from alpha_ladder import PRESETS
 from brain_miner import BRAIN_API, RUNS_CSV, log_result, simulate_one
 
 DEFAULT_TARGETS = [
+    "m51_idio_90",
+    "m51_beta_60",
     "m51_idio_risk",
-    "opt9_call_be20",
     "pv13_cust_mom",
-    "sm8_social_val",
     "nws18_earn_sent",
+    "opt9_call_be20",
     "nws18_comp_sent",
     "m51_sys_risk",
     "opt9_fwd30",
