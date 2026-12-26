@@ -794,14 +794,14 @@ PRESETS = {
     "fresh_ebitda_roa": lambda: build_pnc_fresh_horizon("fresh_ebitda_roa", "ts_backfill(ebitda / assets, 15)", 60),
     "fresh_vrp_60": lambda: build_pnc_fresh_horizon("fresh_vrp_60", "ts_backfill(implied_volatility_call_60 - parkinson_volatility_60, 15)", 60),
     "fresh_oi_liab": lambda: build_pnc_fresh_horizon("fresh_oi_liab", "ts_backfill(operating_income / (liabilities + 1), 15)", 60),
-    "m51_idio_risk": lambda: build_pnc_new_dataset("m51_idio_risk", "ts_backfill(unsystematic_risk_last_360_days, 15)", 60),
-    "opt9_call_be20": lambda: build_pnc_new_dataset("opt9_call_be20", "ts_backfill((call_breakeven_20 - close) / close, 15)", 60),
-    "pv13_cust_mom": lambda: build_pnc_new_dataset("pv13_cust_mom", "ts_backfill(pv13_custretsig_retsig, 15)", 20),
-    "sm8_social_val": lambda: build_pnc_new_dataset("sm8_social_val", "ts_backfill(snt_social_value, 15)", 20),
-    "nws18_earn_sent": lambda: build_pnc_new_dataset("nws18_earn_sent", "ts_backfill(mean_earnings_evaluation_sentiment, 15)", 20),
-    "nws18_comp_sent": lambda: build_pnc_new_dataset("nws18_comp_sent", "ts_backfill(mean_composite_sentiment_score, 15)", 20),
-    "m51_sys_risk": lambda: build_pnc_new_dataset("m51_sys_risk", "ts_backfill(systematic_risk_last_90_days, 15)", 60),
-    "opt9_fwd30": lambda: build_pnc_new_dataset("opt9_fwd30", "ts_backfill((forward_price_30 - close) / close, 15)", 60),
+    "m51_idio_risk": lambda: build_pnc_new_dataset("m51_idio_risk", "ts_backfill(unsystematic_risk_last_360_days, 120)", 60),
+    "opt9_call_be20": lambda: build_pnc_new_dataset("opt9_call_be20", "ts_backfill((call_breakeven_20 - close) / close, 120)", 60),
+    "pv13_cust_mom": lambda: build_pnc_new_dataset("pv13_cust_mom", "ts_backfill(pv13_custretsig_retsig, 120)", 20),
+    "sm8_social_val": lambda: build_pnc_new_dataset("sm8_social_val", "ts_backfill(snt_social_value, 120)", 20),
+    "nws18_earn_sent": lambda: build_pnc_new_dataset("nws18_earn_sent", "ts_backfill(mean_earnings_evaluation_sentiment, 120)", 20),
+    "nws18_comp_sent": lambda: build_pnc_new_dataset("nws18_comp_sent", "ts_backfill(mean_composite_sentiment_score, 120)", 20),
+    "m51_sys_risk": lambda: build_pnc_new_dataset("m51_sys_risk", "ts_backfill(systematic_risk_last_90_days, 120)", 60),
+    "opt9_fwd30": lambda: build_pnc_new_dataset("opt9_fwd30", "ts_backfill((forward_price_30 - close) / close, 120)", 60),
 }
 
 
@@ -820,7 +820,7 @@ def build_pnc_new_dataset(target: str, core: str, core_z: int = 60) -> list[dict
                 "expression": expr,
                 "neutralization": neut.upper(),
                 "decay": int(decay),
-                "truncation": float(trunc),
+                "truncation": min(float(trunc), 0.02),
                 "thesis": f"{target} NEWDS: {note} ({neut}, D={decay})",
             })
 
