@@ -2,8 +2,8 @@ name: BRAIN Auto Researcher (Free Tier)
 
 on:
   schedule:
-    # Twice daily (02:00 AM IST & 02:00 PM IST) -> ~60 min/day = ~1,800 min/mo (within 2,000 free min)
-    - cron: '30 20 * * *'
+    # Twice daily (03:00 AM IST & 02:00 PM IST) -> ~60 min/day = ~1,800 min/mo (within 2,000 free min)
+    - cron: '30 21 * * *'
     - cron: '30 8 * * *'
   workflow_dispatch:
     inputs:
