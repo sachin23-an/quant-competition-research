@@ -1,12 +1,12 @@
 # 02. Credit Card Fraud Detection (Kaggle Playground S6E11)
 
-A systematic machine learning solution for credit card fraud detection on synthetic transactional data, achieving **0.95819 Public ROC-AUC (Public Rank #76 / 3,768 teams, Top 2%)** on the Kaggle public leaderboard across 27 submissions through multi-model logit-space rank fusion, domain heuristic clean-zone filtering, and constrained diversity search.
+A systematic machine learning solution for credit card fraud detection on synthetic transactional data, achieving **0.95819 Public ROC-AUC (Public Rank #76 / 3,954 participants, Top 2%)** on the Kaggle public leaderboard across 27 submissions through multi-model logit-space rank fusion, domain heuristic clean-zone filtering, and constrained diversity search.
 
 * **Competition:** [Kaggle Playground Series Season 6 Episode 11](https://www.kaggle.com/competitions/playground-series-s6e11)
 * **Author:** Sachin Kumar ([GitHub: @sachin23-an](https://github.com/sachin23-an))
 * **Primary Metric:** ROC-AUC
 * **Class Imbalance:** ~1.67% Positive Class (Fraud)
-* **Final Public Standing:** **Public Rank #76 / 3,768 teams (Top 2%)** (Public Score: `0.95819`) across 27 submissions
+* **Final Public Standing:** **Public Rank #76 / 3,954 participants (Top 2%)** (Public Score: `0.95819`) across 27 submissions
 
 ---
 
